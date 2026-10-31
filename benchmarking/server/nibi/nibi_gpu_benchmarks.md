@@ -29,6 +29,19 @@ The GPU count here is a study limit, independent of the larger configured
 cluster capacity. Software/account settings are retained from the existing
 configuration; review them before a future Slurm submission.
 
+GPU allocations request 30 minutes per individual run and 60 minutes for grouped
+cases. Completed historical Nibi hydrostatic GPU jobs took approximately 4–9
+minutes, including startup; a multi-case partition allocation took 13 minutes
+36 seconds. These limits include headroom for compilation, validation and
+profiling. They are execution budgets, not measured nonhydrostatic runtimes;
+revisit them using completed measurements if a case reaches its limit.
+
+The earlier paired study submitted on October 30 requested six hours per pair.
+Its 20 pending allocations were shortened in place to 30 minutes for hydrostatic
+pairs and 60 minutes for nonhydrostatic pairs. Each model's dated study retains
+`time_limit_adjustment.json` with the scheduler evidence; original submission
+commands remain unchanged as provenance.
+
 - [hydrostatic_free_surface_models baseline, Dagger and comparisons](../../results/hydrostatic_free_surface_models/nibi/nibi_hydrostatic_results_guide.md)
 - [non_hydrostatic_models baseline, Dagger and comparisons](../../results/non_hydrostatic_models/nibi/nibi_nonhydrostatic_results_guide.md)
 
