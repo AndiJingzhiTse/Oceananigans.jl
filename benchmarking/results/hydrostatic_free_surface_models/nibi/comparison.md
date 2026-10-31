@@ -16,138 +16,138 @@ Requested GPU weak-scaling sequence: 360 × 180 × 50 on 1 GPU(s); 720 × 360 ×
 
 | Case | Resolution / partition | Baseline outcome | Dagger outcome | Median s/step baseline / Dagger | Speedup |
 |---|---|---|---|---:|---:|
-| default | 360x180x50 / 1x1x1 | PLANNED | PLANNED | — | — |
-| fine | 720x360x100 / 1x1x1 | PLANNED | PLANNED | — | — |
-| super_fine | 1440x720x200 / 1x1x1 | PLANNED | PLANNED | — | — |
+| default | 360x180x50 / 1x1x1 | PENDING | PENDING | — | — |
+| fine | 720x360x100 / 1x1x1 | PENDING | PENDING | — | — |
+| super_fine | 1440x720x200 / 1x1x1 | PENDING | PENDING | — | — |
 
 No completed, validated pair is available.
 
-default: baseline: ; dagger:
+default: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-fine: baseline: ; dagger:
+fine: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-super_fine: baseline: ; dagger:
+super_fine: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
 ## gpu_scaling_default
 
 | Case | Resolution / partition | Baseline outcome | Dagger outcome | Median s/step baseline / Dagger | Speedup |
 |---|---|---|---|---:|---:|
-| 1_ranks | 360x180x50 / 1x1x1 | PLANNED | PLANNED | — | — |
-| 2_ranks | 360x180x50 / 2x1x1 | PLANNED | PLANNED | — | — |
-| 4_ranks | 360x180x50 / 2x2x1 | PLANNED | PLANNED | — | — |
-| 8_ranks | 360x180x50 / 4x2x1 | PLANNED | PLANNED | — | — |
-| 16_ranks | 360x180x50 / 4x4x1 | PLANNED | PLANNED | — | — |
+| 1_ranks | 360x180x50 / 1x1x1 | PENDING | PENDING | — | — |
+| 2_ranks | 360x180x50 / 2x1x1 | PENDING | PENDING | — | — |
+| 4_ranks | 360x180x50 / 2x2x1 | PENDING | PENDING | — | — |
+| 8_ranks | 360x180x50 / 4x2x1 | PENDING | PENDING | — | — |
+| 16_ranks | 360x180x50 / 4x4x1 | PENDING | PENDING | — | — |
 
 No completed, validated pair is available.
 
-1_ranks: baseline: ; dagger:
+1_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-2_ranks: baseline: ; dagger:
+2_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-4_ranks: baseline: ; dagger:
+4_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-8_ranks: baseline: ; dagger:
+8_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-16_ranks: baseline: ; dagger:
+16_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
 ## gpu_scaling_fine
 
 | Case | Resolution / partition | Baseline outcome | Dagger outcome | Median s/step baseline / Dagger | Speedup |
 |---|---|---|---|---:|---:|
-| 1_ranks | 720x360x100 / 1x1x1 | PLANNED | PLANNED | — | — |
-| 2_ranks | 720x360x100 / 2x1x1 | PLANNED | PLANNED | — | — |
-| 4_ranks | 720x360x100 / 2x2x1 | PLANNED | PLANNED | — | — |
-| 8_ranks | 720x360x100 / 4x2x1 | PLANNED | PLANNED | — | — |
-| 16_ranks | 720x360x100 / 4x4x1 | PLANNED | PLANNED | — | — |
+| 1_ranks | 720x360x100 / 1x1x1 | PENDING | PENDING | — | — |
+| 2_ranks | 720x360x100 / 2x1x1 | PENDING | PENDING | — | — |
+| 4_ranks | 720x360x100 / 2x2x1 | PENDING | PENDING | — | — |
+| 8_ranks | 720x360x100 / 4x2x1 | PENDING | PENDING | — | — |
+| 16_ranks | 720x360x100 / 4x4x1 | PENDING | PENDING | — | — |
 
 No completed, validated pair is available.
 
-1_ranks: baseline: ; dagger:
+1_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-2_ranks: baseline: ; dagger:
+2_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-4_ranks: baseline: ; dagger:
+4_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-8_ranks: baseline: ; dagger:
+8_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-16_ranks: baseline: ; dagger:
+16_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
 ## gpu_nsight_scaling_default
 
 | Case | Resolution / partition | Baseline outcome | Dagger outcome | Median s/step baseline / Dagger | Speedup |
 |---|---|---|---|---:|---:|
-| 1_ranks | 360x180x50 / 1x1x1 | PLANNED | PLANNED | — | — |
-| 2_ranks | 360x180x50 / 2x1x1 | PLANNED | PLANNED | — | — |
-| 4_ranks | 360x180x50 / 2x2x1 | PLANNED | PLANNED | — | — |
-| 8_ranks | 360x180x50 / 4x2x1 | PLANNED | PLANNED | — | — |
-| 16_ranks | 360x180x50 / 4x4x1 | PLANNED | PLANNED | — | — |
+| 1_ranks | 360x180x50 / 1x1x1 | PENDING | PENDING | — | — |
+| 2_ranks | 360x180x50 / 2x1x1 | PENDING | PENDING | — | — |
+| 4_ranks | 360x180x50 / 2x2x1 | PENDING | PENDING | — | — |
+| 8_ranks | 360x180x50 / 4x2x1 | PENDING | PENDING | — | — |
+| 16_ranks | 360x180x50 / 4x4x1 | PENDING | PENDING | — | — |
 
 No completed, validated pair is available.
 
-1_ranks: baseline: ; dagger:
+1_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-2_ranks: baseline: ; dagger:
+2_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-4_ranks: baseline: ; dagger:
+4_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-8_ranks: baseline: ; dagger:
+8_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-16_ranks: baseline: ; dagger:
+16_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
 ## gpu_nsight_scaling_fine
 
 | Case | Resolution / partition | Baseline outcome | Dagger outcome | Median s/step baseline / Dagger | Speedup |
 |---|---|---|---|---:|---:|
-| 1_ranks | 720x360x100 / 1x1x1 | PLANNED | PLANNED | — | — |
-| 2_ranks | 720x360x100 / 2x1x1 | PLANNED | PLANNED | — | — |
-| 4_ranks | 720x360x100 / 2x2x1 | PLANNED | PLANNED | — | — |
-| 8_ranks | 720x360x100 / 4x2x1 | PLANNED | PLANNED | — | — |
-| 16_ranks | 720x360x100 / 4x4x1 | PLANNED | PLANNED | — | — |
+| 1_ranks | 720x360x100 / 1x1x1 | PENDING | PENDING | — | — |
+| 2_ranks | 720x360x100 / 2x1x1 | PENDING | PENDING | — | — |
+| 4_ranks | 720x360x100 / 2x2x1 | PENDING | PENDING | — | — |
+| 8_ranks | 720x360x100 / 4x2x1 | PENDING | PENDING | — | — |
+| 16_ranks | 720x360x100 / 4x4x1 | PENDING | PENDING | — | — |
 
 No completed, validated pair is available.
 
-1_ranks: baseline: ; dagger:
+1_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-2_ranks: baseline: ; dagger:
+2_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-4_ranks: baseline: ; dagger:
+4_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-8_ranks: baseline: ; dagger:
+8_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-16_ranks: baseline: ; dagger:
+16_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
 ## gpu_partition_fine
 
 | Case | Resolution / partition | Baseline outcome | Dagger outcome | Median s/step baseline / Dagger | Speedup |
 |---|---|---|---|---:|---:|
-| 16x1x1 | 720x360x100 / 16x1x1 | PLANNED | PLANNED | — | — |
-| 8x2x1 | 720x360x100 / 8x2x1 | PLANNED | PLANNED | — | — |
-| 4x4x1 | 720x360x100 / 4x4x1 | PLANNED | PLANNED | — | — |
-| 2x8x1 | 720x360x100 / 2x8x1 | PLANNED | PLANNED | — | — |
+| 16x1x1 | 720x360x100 / 16x1x1 | PENDING | PENDING | — | — |
+| 8x2x1 | 720x360x100 / 8x2x1 | PENDING | PENDING | — | — |
+| 4x4x1 | 720x360x100 / 4x4x1 | PENDING | PENDING | — | — |
+| 2x8x1 | 720x360x100 / 2x8x1 | PENDING | PENDING | — | — |
 
 No completed, validated pair is available.
 
-16x1x1: baseline: ; dagger:
+16x1x1: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-8x2x1: baseline: ; dagger:
+8x2x1: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-4x4x1: baseline: ; dagger:
+4x4x1: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-2x8x1: baseline: ; dagger:
+2x8x1: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
 ## gpu_weak_scaling
 
 | Case | Resolution / partition | Baseline outcome | Dagger outcome | Median s/step baseline / Dagger | Speedup |
 |---|---|---|---|---:|---:|
-| 1_ranks | 360x180x50 / 1x1x1 | PLANNED | PLANNED | — | — |
-| 4_ranks | 720x360x100 / 2x2x1 | PLANNED | PLANNED | — | — |
-| 16_ranks | 1440x720x200 / 4x4x1 | PLANNED | PLANNED | — | — |
+| 1_ranks | 360x180x50 / 1x1x1 | PENDING | PENDING | — | — |
+| 4_ranks | 720x360x100 / 2x2x1 | PENDING | PENDING | — | — |
+| 16_ranks | 1440x720x200 / 4x4x1 | PENDING | PENDING | — | — |
 
 No completed, validated pair is available.
 
-1_ranks: baseline: ; dagger:
+1_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-4_ranks: baseline: ; dagger:
+4_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
-16_ranks: baseline: ; dagger:
+16_ranks: baseline: (Priority); estimated start N/A (scheduler timezone); dagger: (Priority); estimated start N/A (scheduler timezone)
 
