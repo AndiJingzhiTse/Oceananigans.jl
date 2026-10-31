@@ -1,0 +1,1822 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-31T20:17:54.403593+00:00",
+  "state": "SUBMITTED",
+  "study": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-10-31-julia110",
+  "entry_point": "benchmarking/scripts/benchmark_suite.py",
+  "plan_command": [
+    "python3",
+    "benchmarking/scripts/benchmark_suite.py",
+    "--study",
+    "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-10-31-julia110",
+    "--config",
+    "benchmarking/server/nibi/config.json",
+    "--all",
+    "--commit",
+    "--plan"
+  ],
+  "submission_command": [
+    "python3",
+    "benchmarking/scripts/benchmark_suite.py",
+    "--study",
+    "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-10-31-julia110",
+    "--resume",
+    "--commit"
+  ],
+  "source_revisions": [
+    "c3dc91a545e607724e128d1a2c9e10b26157b84c"
+  ],
+  "server": "nibi",
+  "checkout": "/home/anditse/Oceananigans.jl",
+  "julia": "1.10.10",
+  "dagger": "0.22.7",
+  "account": "def-fpoulin",
+  "scope": {
+    "models": 2,
+    "modes": 2,
+    "series_per_combination": 7,
+    "cases": 120,
+    "gpu_allocations": 114,
+    "finalizers": 28
+  },
+  "validation": {
+    "python_tests": 83,
+    "python_result": "PASS",
+    "julia_adapter_assertions": 8,
+    "julia_result": "PASS",
+    "environment_job": "25659311",
+    "environment_job_state": "COMPLETED",
+    "environment_elapsed_seconds": 51,
+    "earlier_preflight_jobs": {
+      "25657292": "OUT_OF_MEMORY during Julia 1.12 cold precompilation at 8 GiB",
+      "25658669": "CANCELLED after discovering Julia/manifest version mismatch"
+    },
+    "note": "Julia 1.10 environment preflight exited zero; singleton MPI finalization printed PMIX warnings. Production workers must independently validate rank communication and CUDA-aware MPI. No GPU benchmark measurement is complete at submission."
+  },
+  "temporary_storage": "Per-case .runtime directories inside the checkout; ~/.ocean-tmp aliases resolve into them.",
+  "preflight_archive": {
+    "path": "/home/anditse/Oceananigans.jl/.runtime/archives/nibi-full-2026-10-31-preflight.tar.gz",
+    "bytes": 41262,
+    "sha256": "4407ac20068de247d688a8cdb6af1113cdcd93c78c1f11a519eb39e0d93af96c",
+    "verified_files": 14
+  },
+  "preflight_files": {
+    ".runtime/benchmark_studies/nibi-full-2026-10-31-preflight/final_plan.out": {
+      "bytes": 610,
+      "sha256": "934b54a2ba96ca2d264b45fbfe6f08ceac48d6ef188d76be440924bd45ddee46"
+    },
+    ".runtime/benchmark_studies/nibi-full-2026-10-31-preflight/julia110_submission.json": {
+      "bytes": 1970,
+      "sha256": "b81e76eae7a4524ea2a71ef051155c16b46ccdb7e6e981c3cc153576cba2a9b5"
+    },
+    ".runtime/benchmark_studies/nibi-full-2026-10-31-preflight/julia_version_correction.json": {
+      "bytes": 3465,
+      "sha256": "838bf3ec666d2f2fd631e131a033a6b2c506bc5375c99e90cb297eb066b84fe2"
+    },
+    ".runtime/benchmark_studies/nibi-full-2026-10-31-preflight/plan.out": {
+      "bytes": 610,
+      "sha256": "934b54a2ba96ca2d264b45fbfe6f08ceac48d6ef188d76be440924bd45ddee46"
+    },
+    ".runtime/benchmark_studies/nibi-full-2026-10-31-preflight/plan_review.json": {
+      "bytes": 104917,
+      "sha256": "f24481e02b279f8d50e21ac55693530c7040120b2e3fe59d5303ef3bb0cfeaf8"
+    },
+    ".runtime/benchmark_studies/nibi-full-2026-10-31-preflight/preflight_accounting.txt": {
+      "bytes": 407,
+      "sha256": "b531e6f52a0dabc6c7e2d456682f5d6cdfe25d4a948a3213e7cbda29dd0fedc9"
+    },
+    ".runtime/benchmark_studies/nibi-full-2026-10-31-preflight/python_tests.out": {
+      "bytes": 16190,
+      "sha256": "ca6a60a3ebc8b98e2ef1f1d504c2d07a888ccafd892141b41de3cf40bcd44227"
+    },
+    ".runtime/benchmark_studies/nibi-full-2026-10-31-preflight/queue_after_submission.json": {
+      "bytes": 1380056,
+      "sha256": "5872e46147a6c386b32b9f668db62212f2c6f5f957db95420aad038e9457aa8e"
+    },
+    ".runtime/benchmark_studies/nibi-full-2026-10-31-preflight/retry_submission.json": {
+      "bytes": 1836,
+      "sha256": "4255f408f1d53a9cf81c56c7597261815de631018af6878ef95dad5f5f8505ba"
+    },
+    ".runtime/benchmark_studies/nibi-full-2026-10-31-preflight/submission.json": {
+      "bytes": 1636,
+      "sha256": "a5ee0af15aecf6b55822d99de9e46d3976c38135c7d64287c857832ec694332b"
+    },
+    ".runtime/benchmark_studies/nibi-full-2026-10-31-preflight/submission.out": {
+      "bytes": 7017,
+      "sha256": "fb6dd80d030463f21ff97fee7f94b73f6f253fb68f93a3a721544d8be75fde9b"
+    },
+    ".runtime/benchmark_studies/nibi-full-2026-10-31-preflight/validation.out": {
+      "bytes": 16273,
+      "sha256": "46416925088e0b99b82a9d59903590b7dc8bdbf70e6d386bd3521b205a836017"
+    },
+    ".runtime/benchmark_studies/nibi-full-2026-10-31-preflight/validation_julia110.out": {
+      "bytes": 798,
+      "sha256": "1307cffe290006f7f998993ec590e7b84a3ac28a65f3d141185e57d23b7dc61b"
+    },
+    ".runtime/benchmark_studies/nibi-full-2026-10-31-preflight/validation_retry.out": {
+      "bytes": 251,
+      "sha256": "b5863234cb4e87615bb52125f98f13d5ec06c0a3f047b3248a5b67d26270c2d0"
+    }
+  },
+  "retired_jobs": 31,
+  "scripts_modified": false,
+  "model": "HydrostaticFreeSurfaceModel",
+  "cases": [
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_resolution",
+      "case": "default",
+      "job_id": "25660748",
+      "state": "PENDING",
+      "ranks": 1,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        1,
+        1,
+        1
+      ],
+      "local_resolution": [
+        360,
+        180,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_resolution",
+      "case": "fine",
+      "job_id": "25660749",
+      "state": "PENDING",
+      "ranks": 1,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        1,
+        1,
+        1
+      ],
+      "local_resolution": [
+        720,
+        360,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_resolution",
+      "case": "super_fine",
+      "job_id": "25660750",
+      "state": "PENDING",
+      "ranks": 1,
+      "global_resolution": [
+        1440,
+        720,
+        200
+      ],
+      "partition": [
+        1,
+        1,
+        1
+      ],
+      "local_resolution": [
+        1440,
+        720,
+        200
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_scaling_default",
+      "case": "1_ranks",
+      "job_id": "25660754",
+      "state": "PENDING",
+      "ranks": 1,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        1,
+        1,
+        1
+      ],
+      "local_resolution": [
+        360,
+        180,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_scaling_default",
+      "case": "2_ranks",
+      "job_id": "25660755",
+      "state": "PENDING",
+      "ranks": 2,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        2,
+        1,
+        1
+      ],
+      "local_resolution": [
+        180,
+        180,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_scaling_default",
+      "case": "4_ranks",
+      "job_id": "25660756",
+      "state": "PENDING",
+      "ranks": 4,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        2,
+        2,
+        1
+      ],
+      "local_resolution": [
+        180,
+        90,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_scaling_default",
+      "case": "8_ranks",
+      "job_id": "25660758",
+      "state": "PENDING",
+      "ranks": 8,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        4,
+        2,
+        1
+      ],
+      "local_resolution": [
+        90,
+        90,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_scaling_default",
+      "case": "16_ranks",
+      "job_id": "25660759",
+      "state": "PENDING",
+      "ranks": 16,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        4,
+        4,
+        1
+      ],
+      "local_resolution": [
+        90,
+        45,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 2
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_scaling_fine",
+      "case": "1_ranks",
+      "job_id": "25660761",
+      "state": "PENDING",
+      "ranks": 1,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        1,
+        1,
+        1
+      ],
+      "local_resolution": [
+        720,
+        360,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_scaling_fine",
+      "case": "2_ranks",
+      "job_id": "25660762",
+      "state": "PENDING",
+      "ranks": 2,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        2,
+        1,
+        1
+      ],
+      "local_resolution": [
+        360,
+        360,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_scaling_fine",
+      "case": "4_ranks",
+      "job_id": "25660763",
+      "state": "PENDING",
+      "ranks": 4,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        2,
+        2,
+        1
+      ],
+      "local_resolution": [
+        360,
+        180,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_scaling_fine",
+      "case": "8_ranks",
+      "job_id": "25660764",
+      "state": "PENDING",
+      "ranks": 8,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        4,
+        2,
+        1
+      ],
+      "local_resolution": [
+        180,
+        180,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_scaling_fine",
+      "case": "16_ranks",
+      "job_id": "25660765",
+      "state": "PENDING",
+      "ranks": 16,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        4,
+        4,
+        1
+      ],
+      "local_resolution": [
+        180,
+        90,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 2
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_nsight_scaling_default",
+      "case": "1_ranks",
+      "job_id": "25660767",
+      "state": "PENDING",
+      "ranks": 1,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        1,
+        1,
+        1
+      ],
+      "local_resolution": [
+        360,
+        180,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": true,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_nsight_scaling_default",
+      "case": "2_ranks",
+      "job_id": "25660771",
+      "state": "PENDING",
+      "ranks": 2,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        2,
+        1,
+        1
+      ],
+      "local_resolution": [
+        180,
+        180,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": true,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_nsight_scaling_default",
+      "case": "4_ranks",
+      "job_id": "25660773",
+      "state": "PENDING",
+      "ranks": 4,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        2,
+        2,
+        1
+      ],
+      "local_resolution": [
+        180,
+        90,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": true,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_nsight_scaling_default",
+      "case": "8_ranks",
+      "job_id": "25660774",
+      "state": "PENDING",
+      "ranks": 8,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        4,
+        2,
+        1
+      ],
+      "local_resolution": [
+        90,
+        90,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": true,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_nsight_scaling_default",
+      "case": "16_ranks",
+      "job_id": "25660775",
+      "state": "PENDING",
+      "ranks": 16,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        4,
+        4,
+        1
+      ],
+      "local_resolution": [
+        90,
+        45,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": true,
+      "dt": 60,
+      "requested_nodes": 2
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_nsight_scaling_fine",
+      "case": "1_ranks",
+      "job_id": "25660783",
+      "state": "PENDING",
+      "ranks": 1,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        1,
+        1,
+        1
+      ],
+      "local_resolution": [
+        720,
+        360,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": true,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_nsight_scaling_fine",
+      "case": "2_ranks",
+      "job_id": "25660785",
+      "state": "PENDING",
+      "ranks": 2,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        2,
+        1,
+        1
+      ],
+      "local_resolution": [
+        360,
+        360,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": true,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_nsight_scaling_fine",
+      "case": "4_ranks",
+      "job_id": "25660786",
+      "state": "PENDING",
+      "ranks": 4,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        2,
+        2,
+        1
+      ],
+      "local_resolution": [
+        360,
+        180,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": true,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_nsight_scaling_fine",
+      "case": "8_ranks",
+      "job_id": "25660787",
+      "state": "PENDING",
+      "ranks": 8,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        4,
+        2,
+        1
+      ],
+      "local_resolution": [
+        180,
+        180,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": true,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_nsight_scaling_fine",
+      "case": "16_ranks",
+      "job_id": "25660788",
+      "state": "PENDING",
+      "ranks": 16,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        4,
+        4,
+        1
+      ],
+      "local_resolution": [
+        180,
+        90,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": true,
+      "dt": 60,
+      "requested_nodes": 2
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_partition_fine",
+      "case": "16x1x1",
+      "job_id": "25660793",
+      "state": "PENDING",
+      "ranks": 16,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        16,
+        1,
+        1
+      ],
+      "local_resolution": [
+        45,
+        360,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 2
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_partition_fine",
+      "case": "8x2x1",
+      "job_id": "25660793",
+      "state": "PENDING",
+      "ranks": 16,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        8,
+        2,
+        1
+      ],
+      "local_resolution": [
+        90,
+        180,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 2
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_partition_fine",
+      "case": "4x4x1",
+      "job_id": "25660793",
+      "state": "PENDING",
+      "ranks": 16,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        4,
+        4,
+        1
+      ],
+      "local_resolution": [
+        180,
+        90,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 2
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_partition_fine",
+      "case": "2x8x1",
+      "job_id": "25660793",
+      "state": "PENDING",
+      "ranks": 16,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        2,
+        8,
+        1
+      ],
+      "local_resolution": [
+        360,
+        45,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 2
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_weak_scaling",
+      "case": "1_ranks",
+      "job_id": "25660795",
+      "state": "PENDING",
+      "ranks": 1,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        1,
+        1,
+        1
+      ],
+      "local_resolution": [
+        360,
+        180,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_weak_scaling",
+      "case": "4_ranks",
+      "job_id": "25660796",
+      "state": "PENDING",
+      "ranks": 4,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        2,
+        2,
+        1
+      ],
+      "local_resolution": [
+        360,
+        180,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "baseline",
+      "series": "gpu_weak_scaling",
+      "case": "16_ranks",
+      "job_id": "25660797",
+      "state": "PENDING",
+      "ranks": 16,
+      "global_resolution": [
+        1440,
+        720,
+        200
+      ],
+      "partition": [
+        4,
+        4,
+        1
+      ],
+      "local_resolution": [
+        360,
+        180,
+        200
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 2
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_resolution",
+      "case": "default",
+      "job_id": "25660799",
+      "state": "PENDING",
+      "ranks": 1,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        1,
+        1,
+        1
+      ],
+      "local_resolution": [
+        360,
+        180,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_resolution",
+      "case": "fine",
+      "job_id": "25660800",
+      "state": "PENDING",
+      "ranks": 1,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        1,
+        1,
+        1
+      ],
+      "local_resolution": [
+        720,
+        360,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_resolution",
+      "case": "super_fine",
+      "job_id": "25660801",
+      "state": "PENDING",
+      "ranks": 1,
+      "global_resolution": [
+        1440,
+        720,
+        200
+      ],
+      "partition": [
+        1,
+        1,
+        1
+      ],
+      "local_resolution": [
+        1440,
+        720,
+        200
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_scaling_default",
+      "case": "1_ranks",
+      "job_id": "25660803",
+      "state": "PENDING",
+      "ranks": 1,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        1,
+        1,
+        1
+      ],
+      "local_resolution": [
+        360,
+        180,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_scaling_default",
+      "case": "2_ranks",
+      "job_id": "25660808",
+      "state": "PENDING",
+      "ranks": 2,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        2,
+        1,
+        1
+      ],
+      "local_resolution": [
+        180,
+        180,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_scaling_default",
+      "case": "4_ranks",
+      "job_id": "25660809",
+      "state": "PENDING",
+      "ranks": 4,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        2,
+        2,
+        1
+      ],
+      "local_resolution": [
+        180,
+        90,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_scaling_default",
+      "case": "8_ranks",
+      "job_id": "25660810",
+      "state": "PENDING",
+      "ranks": 8,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        4,
+        2,
+        1
+      ],
+      "local_resolution": [
+        90,
+        90,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_scaling_default",
+      "case": "16_ranks",
+      "job_id": "25660811",
+      "state": "PENDING",
+      "ranks": 16,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        4,
+        4,
+        1
+      ],
+      "local_resolution": [
+        90,
+        45,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 2
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_scaling_fine",
+      "case": "1_ranks",
+      "job_id": "25660814",
+      "state": "PENDING",
+      "ranks": 1,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        1,
+        1,
+        1
+      ],
+      "local_resolution": [
+        720,
+        360,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_scaling_fine",
+      "case": "2_ranks",
+      "job_id": "25660815",
+      "state": "PENDING",
+      "ranks": 2,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        2,
+        1,
+        1
+      ],
+      "local_resolution": [
+        360,
+        360,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_scaling_fine",
+      "case": "4_ranks",
+      "job_id": "25660816",
+      "state": "PENDING",
+      "ranks": 4,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        2,
+        2,
+        1
+      ],
+      "local_resolution": [
+        360,
+        180,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_scaling_fine",
+      "case": "8_ranks",
+      "job_id": "25660817",
+      "state": "PENDING",
+      "ranks": 8,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        4,
+        2,
+        1
+      ],
+      "local_resolution": [
+        180,
+        180,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_scaling_fine",
+      "case": "16_ranks",
+      "job_id": "25660818",
+      "state": "PENDING",
+      "ranks": 16,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        4,
+        4,
+        1
+      ],
+      "local_resolution": [
+        180,
+        90,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 2
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_nsight_scaling_default",
+      "case": "1_ranks",
+      "job_id": "25660820",
+      "state": "PENDING",
+      "ranks": 1,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        1,
+        1,
+        1
+      ],
+      "local_resolution": [
+        360,
+        180,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": true,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_nsight_scaling_default",
+      "case": "2_ranks",
+      "job_id": "25660821",
+      "state": "PENDING",
+      "ranks": 2,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        2,
+        1,
+        1
+      ],
+      "local_resolution": [
+        180,
+        180,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": true,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_nsight_scaling_default",
+      "case": "4_ranks",
+      "job_id": "25660825",
+      "state": "PENDING",
+      "ranks": 4,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        2,
+        2,
+        1
+      ],
+      "local_resolution": [
+        180,
+        90,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": true,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_nsight_scaling_default",
+      "case": "8_ranks",
+      "job_id": "25660826",
+      "state": "PENDING",
+      "ranks": 8,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        4,
+        2,
+        1
+      ],
+      "local_resolution": [
+        90,
+        90,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": true,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_nsight_scaling_default",
+      "case": "16_ranks",
+      "job_id": "25660827",
+      "state": "PENDING",
+      "ranks": 16,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        4,
+        4,
+        1
+      ],
+      "local_resolution": [
+        90,
+        45,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": true,
+      "dt": 60,
+      "requested_nodes": 2
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_nsight_scaling_fine",
+      "case": "1_ranks",
+      "job_id": "25660829",
+      "state": "PENDING",
+      "ranks": 1,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        1,
+        1,
+        1
+      ],
+      "local_resolution": [
+        720,
+        360,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": true,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_nsight_scaling_fine",
+      "case": "2_ranks",
+      "job_id": "25660830",
+      "state": "PENDING",
+      "ranks": 2,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        2,
+        1,
+        1
+      ],
+      "local_resolution": [
+        360,
+        360,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": true,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_nsight_scaling_fine",
+      "case": "4_ranks",
+      "job_id": "25660831",
+      "state": "PENDING",
+      "ranks": 4,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        2,
+        2,
+        1
+      ],
+      "local_resolution": [
+        360,
+        180,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": true,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_nsight_scaling_fine",
+      "case": "8_ranks",
+      "job_id": "25660832",
+      "state": "PENDING",
+      "ranks": 8,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        4,
+        2,
+        1
+      ],
+      "local_resolution": [
+        180,
+        180,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": true,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_nsight_scaling_fine",
+      "case": "16_ranks",
+      "job_id": "25660833",
+      "state": "PENDING",
+      "ranks": 16,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        4,
+        4,
+        1
+      ],
+      "local_resolution": [
+        180,
+        90,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": true,
+      "dt": 60,
+      "requested_nodes": 2
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_partition_fine",
+      "case": "16x1x1",
+      "job_id": "25660836",
+      "state": "PENDING",
+      "ranks": 16,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        16,
+        1,
+        1
+      ],
+      "local_resolution": [
+        45,
+        360,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 2
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_partition_fine",
+      "case": "8x2x1",
+      "job_id": "25660836",
+      "state": "PENDING",
+      "ranks": 16,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        8,
+        2,
+        1
+      ],
+      "local_resolution": [
+        90,
+        180,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 2
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_partition_fine",
+      "case": "4x4x1",
+      "job_id": "25660836",
+      "state": "PENDING",
+      "ranks": 16,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        4,
+        4,
+        1
+      ],
+      "local_resolution": [
+        180,
+        90,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 2
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_partition_fine",
+      "case": "2x8x1",
+      "job_id": "25660836",
+      "state": "PENDING",
+      "ranks": 16,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        2,
+        8,
+        1
+      ],
+      "local_resolution": [
+        360,
+        45,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 2
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_weak_scaling",
+      "case": "1_ranks",
+      "job_id": "25660838",
+      "state": "PENDING",
+      "ranks": 1,
+      "global_resolution": [
+        360,
+        180,
+        50
+      ],
+      "partition": [
+        1,
+        1,
+        1
+      ],
+      "local_resolution": [
+        360,
+        180,
+        50
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_weak_scaling",
+      "case": "4_ranks",
+      "job_id": "25660843",
+      "state": "PENDING",
+      "ranks": 4,
+      "global_resolution": [
+        720,
+        360,
+        100
+      ],
+      "partition": [
+        2,
+        2,
+        1
+      ],
+      "local_resolution": [
+        360,
+        180,
+        100
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 1
+    },
+    {
+      "model": "HydrostaticFreeSurfaceModel",
+      "mode": "dagger",
+      "series": "gpu_weak_scaling",
+      "case": "16_ranks",
+      "job_id": "25660845",
+      "state": "PENDING",
+      "ranks": 16,
+      "global_resolution": [
+        1440,
+        720,
+        200
+      ],
+      "partition": [
+        4,
+        4,
+        1
+      ],
+      "local_resolution": [
+        360,
+        180,
+        200
+      ],
+      "grid_type": "LatitudeLongitudeGrid",
+      "profile": false,
+      "dt": 60,
+      "requested_nodes": 2
+    }
+  ],
+  "finalizer_job_ids": [
+    "25660751",
+    "25660760",
+    "25660766",
+    "25660782",
+    "25660789",
+    "25660794",
+    "25660798",
+    "25660802",
+    "25660812",
+    "25660819",
+    "25660828",
+    "25660834",
+    "25660837",
+    "25660847"
+  ]
+}
