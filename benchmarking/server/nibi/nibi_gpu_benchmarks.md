@@ -39,6 +39,8 @@ revisit them using completed measurements if a case reaches its limit.
 Both models request one H100 per MPI rank, including runs using fewer than eight
 GPUs; small nonhydrostatic cases do not reserve an entire node. The shared Julia
 environment is inside the Nibi checkout at `.runtime/nibi_dagger/environment`.
+The configuration selects Julia 1.10.10 explicitly to match that environment's
+manifest and cached packages, independently of the module script's Julia default.
 
 On October 31, all 31 earlier queued Nibi jobs were cancelled before preparing
 a fresh full study. The verified archive and scheduler records are indexed by
