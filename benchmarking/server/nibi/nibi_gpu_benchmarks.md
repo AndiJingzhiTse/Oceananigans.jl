@@ -36,6 +36,16 @@ minutes, including startup; a multi-case partition allocation took 13 minutes
 profiling. They are execution budgets, not measured nonhydrostatic runtimes;
 revisit them using completed measurements if a case reaches its limit.
 
+Both models request one H100 per MPI rank, including runs using fewer than eight
+GPUs; small nonhydrostatic cases do not reserve an entire node. The shared Julia
+environment is inside the Nibi checkout at `.runtime/nibi_dagger/environment`.
+
+On October 31, all 31 earlier queued Nibi jobs were cancelled before preparing
+a fresh full study. The verified archive and scheduler records are indexed by
+each model's `archive/2026-10-31-retired_jobs/retired_jobs_manifest.json`.
+Historical measurements and original submission records retain their paths;
+the cancelled studies must not be resumed.
+
 The earlier paired study submitted on October 30 requested six hours per pair.
 Its 20 pending allocations were shortened in place to 30 minutes for hydrostatic
 pairs and 60 minutes for nonhydrostatic pairs. Each model's dated study retains

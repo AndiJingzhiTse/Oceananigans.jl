@@ -139,7 +139,8 @@ src/
 Follow [ColPrac](https://github.com/SciML/ColPrac). Feature branches, descriptive commits,
 update tests and docs with code changes, check CI before merging.
 
-Use one working checkout at `/u/ajtse/Oceananigans.jl`. Commit changes before
+Use one working checkout at `/u/ajtse/Oceananigans.jl` on Rondeau and
+`/home/anditse/Oceananigans.jl` on Fir, Nibi and Rorqual. Commit changes before
 switching branches in that folder. Do not create additional worktrees or put
 code, environments, benchmarks, logs, archives, or temporary files in
 `/local_scratch`. This explicit workspace preference supersedes older storage
@@ -171,7 +172,7 @@ temporary files created by child processes. Do not use symlinks whose targets
 resolve to these system temporary directories.
 
 Use project-controlled directories inside the sole working checkout. Use
-`/u/ajtse/Oceananigans.jl/.runtime/tmp/` for temporary files, `.runtime/` for
+`.runtime/tmp/` inside that server's checkout for temporary files, `.runtime/` for
 ignored environments, studies and archives, and
 `benchmarking/results/<model_family>/<machine>/` for retained artifacts.
 Never use `/local_scratch`, including through a symlink. Historical provenance

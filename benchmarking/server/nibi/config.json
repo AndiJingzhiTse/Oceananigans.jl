@@ -4,7 +4,7 @@
   "max_gpus": 232,
   "cpu_cores_per_node": 192,
   "gpus_per_node": 8,
-  "project": "/scratch/$USER/oceananigans_benchmark_environments/nibi",
+  "project": "$HOME/Oceananigans.jl/.runtime/nibi_dagger/environment",
   "environment_script": "$HOME/Oceananigans.jl/benchmarking/scripts/env/modules.sh",
   "mpi_init": "$HOME/Oceananigans.jl/benchmarking/scripts/env/drac_mpi.jl",
   "cpu_account": "def-fpoulin",
@@ -13,6 +13,7 @@
   "gpu_type": "h100",
   "gpu_time": "00:30:00",
   "partition_time": "01:00:00",
+  "full_gpu_nodes": false,
   "exclusive_cpu": true,
   "report_modules": [
     "python/3.11",
