@@ -14,49 +14,49 @@ Raw study and execution logs: `/home/anditse/Oceananigans.jl/.runtime/benchmark_
 
 | Case | Resolution / partition | Baseline outcome | Dagger outcome | Median s/step baseline / Dagger | Speedup |
 |---|---|---|---|---:|---:|
-| 1_ranks | 1440x720x200 / 1x1x1 | PLANNED | MISSING | — | — |
-| 2_ranks | 2880x720x200 / 2x1x1 | PLANNED | MISSING | — | — |
-| 4_ranks | 2880x1440x200 / 2x2x1 | PLANNED | MISSING | — | — |
-| 8_ranks | 5760x1440x200 / 4x2x1 | PLANNED | MISSING | — | — |
-| 16_ranks | 5760x2880x200 / 4x4x1 | PLANNED | MISSING | — | — |
-| 32_ranks | 11520x2880x200 / 8x4x1 | PLANNED | MISSING | — | — |
+| 1_ranks | 1440x720x200 / 1x1x1 | PENDING | MISSING | — | — |
+| 2_ranks | 2880x720x200 / 2x1x1 | PENDING | MISSING | — | — |
+| 4_ranks | 2880x1440x200 / 2x2x1 | PENDING | MISSING | — | — |
+| 8_ranks | 5760x1440x200 / 4x2x1 | PENDING | MISSING | — | — |
+| 16_ranks | 5760x2880x200 / 4x4x1 | PENDING | MISSING | — | — |
+| 32_ranks | 11520x2880x200 / 8x4x1 | PENDING | MISSING | — | — |
 
 No completed, validated pair is available.
 
-1_ranks: baseline: ; dagger:
+1_ranks: baseline: (Dependency); estimated start N/A (scheduler timezone); dagger:
 
-2_ranks: baseline: ; dagger:
+2_ranks: baseline: (Dependency); estimated start N/A (scheduler timezone); dagger:
 
-4_ranks: baseline: ; dagger:
+4_ranks: baseline: (Dependency); estimated start N/A (scheduler timezone); dagger:
 
-8_ranks: baseline: ; dagger:
+8_ranks: baseline: (Dependency); estimated start N/A (scheduler timezone); dagger:
 
-16_ranks: baseline: ; dagger:
+16_ranks: baseline: (Dependency); estimated start N/A (scheduler timezone); dagger:
 
-32_ranks: baseline: ; dagger:
+32_ranks: baseline: (Dependency); estimated start N/A (scheduler timezone); dagger:
 
 ## gpu_weak_scaling_weno9
 
 | Case | Resolution / partition | Baseline outcome | Dagger outcome | Median s/step baseline / Dagger | Speedup |
 |---|---|---|---|---:|---:|
-| 1_ranks | 1440x720x200 / 1x1x1 | PLANNED | MISSING | — | — |
-| 2_ranks | 2880x720x200 / 2x1x1 | PLANNED | MISSING | — | — |
-| 4_ranks | 2880x1440x200 / 2x2x1 | PLANNED | MISSING | — | — |
-| 8_ranks | 5760x1440x200 / 4x2x1 | PLANNED | MISSING | — | — |
-| 16_ranks | 5760x2880x200 / 4x4x1 | PLANNED | MISSING | — | — |
-| 32_ranks | 11520x2880x200 / 8x4x1 | PLANNED | MISSING | — | — |
+| 1_ranks | 1440x720x200 / 1x1x1 | PENDING | MISSING | — | — |
+| 2_ranks | 2880x720x200 / 2x1x1 | PENDING | MISSING | — | — |
+| 4_ranks | 2880x1440x200 / 2x2x1 | PENDING | MISSING | — | — |
+| 8_ranks | 5760x1440x200 / 4x2x1 | PENDING | MISSING | — | — |
+| 16_ranks | 5760x2880x200 / 4x4x1 | PENDING | MISSING | — | — |
+| 32_ranks | 11520x2880x200 / 8x4x1 | PENDING | MISSING | — | — |
 
 No completed, validated pair is available.
 
-1_ranks: baseline: ; dagger:
+1_ranks: baseline: (Dependency); estimated start N/A (scheduler timezone); dagger:
 
-2_ranks: baseline: ; dagger:
+2_ranks: baseline: (Dependency); estimated start N/A (scheduler timezone); dagger:
 
-4_ranks: baseline: ; dagger:
+4_ranks: baseline: (Dependency); estimated start N/A (scheduler timezone); dagger:
 
-8_ranks: baseline: ; dagger:
+8_ranks: baseline: (Dependency); estimated start N/A (scheduler timezone); dagger:
 
-16_ranks: baseline: ; dagger:
+16_ranks: baseline: (Dependency); estimated start N/A (scheduler timezone); dagger:
 
-32_ranks: baseline: ; dagger:
+32_ranks: baseline: (Dependency); estimated start N/A (scheduler timezone); dagger:
 
