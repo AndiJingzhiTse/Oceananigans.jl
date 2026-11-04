@@ -281,6 +281,8 @@ The shared entry point is `benchmark_suite.py --study ...`: select combinations
 with `--models`, `--modes`, `--combinations` or `--all`, then use `--execute` or
 `--resume --watch` on either backend. Plan with `--plan` before production runs.
 
+Reserve a reasonable amount of computing time for the jobs.
+
 Apply the same server plan to the selected hydrostatic baseline, hydrostatic
 Dagger, nonhydrostatic baseline and nonhydrostatic Dagger combinations. Publish into
 `benchmarking/results/<model_family>/<server>/{baseline,dagger}/<series>/`.
