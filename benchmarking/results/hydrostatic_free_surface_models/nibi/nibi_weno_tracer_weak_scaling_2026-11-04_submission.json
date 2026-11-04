@@ -1,0 +1,2501 @@
+{
+  "recorded_at": "2026-11-04T18:04:45.064114-05:00",
+  "status": "QUEUED; no completed benchmark measurements",
+  "model": "HydrostaticFreeSurfaceModel",
+  "mode": "baseline",
+  "tracer_orders": [
+    1,
+    9
+  ],
+  "momentum_advection": "WENOVectorInvariantDefault",
+  "local_resolution": [
+    1440,
+    720,
+    200
+  ],
+  "cells_per_gpu": 207360000,
+  "requested_gpu_counts": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "production_time_limit": "00:30:00",
+  "preflight_time_limit": "00:15:00",
+  "production_dependency": "afterok:26184254:26184269",
+  "code_revision": "bbb0a5ded9be36533aada024bdcdb4820b74ce16",
+  "julia_version": "1.10.10",
+  "environment_package_versions": {
+    "Oceananigans": "0.113.0",
+    "OceananigansBenchmarks": "0.1.0",
+    "CUDA": "6.1.0",
+    "MPI": "0.20.27",
+    "KernelAbstractions": "0.9.43",
+    "SeawaterPolynomials": "0.3.11"
+  },
+  "actual_hardware_versions": "Pending GPU worker execution",
+  "studies": {
+    "preflight": {
+      "manifest": {
+        "schema_version": 1,
+        "repository": "/home/anditse/Oceananigans.jl",
+        "source_state": {
+          "src": "d5508871f683736c780f117d61f0d519ee1682f3c7b89d07702bf0353652fa34",
+          "benchmarking/src": "97ea203caab582857d5c2c8d065defad11f76bd3d2ef70cfacc0bca1bf1c23ce",
+          "benchmarking/scripts": "7d1f9a43fcb6b7019e0a06739f7ba329d64fd22bf809d9bde1e546d8748e29b2",
+          "benchmarking/server": "10e15062034a9ac64d2d382a3ad4f0506ac6af9e83b84a93d586eb0c75e92415",
+          "Project.toml": "94b7d69f59a0beb2f2c65a3debaaf2b6008de7dfebf3268d34169f88d159ea5a",
+          "benchmarking/Project.toml": "3bdd2df640dada8e35f964de2d6042a806795af962e64e56bd9262fbef334643"
+        },
+        "created_at": "2026-11-04T22:58:22.171609+00:00",
+        "state": "SUBMITTED",
+        "commit": false,
+        "selections": [
+          {
+            "model": "HydrostaticFreeSurfaceModel",
+            "mode": "baseline",
+            "machine": "nibi",
+            "backend": "slurm",
+            "folder": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/preflight/hydrostatic_free_surface_models/nibi/baseline",
+            "destination": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/validation_results/hydrostatic_free_surface_models/nibi",
+            "series": [
+              "gpu_weak_scaling_weno1",
+              "gpu_weak_scaling_weno9"
+            ],
+            "cases": 2
+          }
+        ],
+        "frozen_state": {
+          "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/preflight/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1": "7740c77aabd426fabb633ccfffd1f06875c5aee7fe2724c6cae70ef7f104ac89",
+          "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/preflight/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9": "685a338933102f3df170b981c961cdc4caf8c56a2a76fde72bd7047751743d32"
+        },
+        "publish_root": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/validation_results",
+        "reference_root": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/validation_results",
+        "outcomes": {
+          "PENDING": 2
+        },
+        "updated_at": "2026-11-04T23:00:00.150087+00:00",
+        "allocations": {}
+      },
+      "suites": [
+        {
+          "path": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/preflight/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/suite.json",
+          "series": "gpu_weak_scaling_weno1",
+          "cases": [
+            {
+              "id": "2_ranks",
+              "series": "gpu_weak_scaling_weno1",
+              "ranks": 2,
+              "grid_name": "mpi_validation",
+              "partition": [
+                2,
+                1,
+                1
+              ],
+              "state": "PENDING",
+              "details": "(Priority); estimated start N/A (scheduler timezone)",
+              "job_id": "26184254",
+              "configuration": {
+                "series": "gpu_weak_scaling_weno1",
+                "model_type": "HydrostaticFreeSurfaceModel",
+                "device": "GPU",
+                "ranks": 2,
+                "threads_per_rank": 1,
+                "grid_name": "mpi_validation",
+                "global_resolution": [
+                  96,
+                  48,
+                  16
+                ],
+                "grid_type": "LatitudeLongitudeGrid",
+                "partition": [
+                  2,
+                  1,
+                  1
+                ],
+                "x_sizes": [
+                  48,
+                  48
+                ],
+                "y_sizes": [
+                  48
+                ],
+                "float_type": "Float64",
+                "momentum_advection": "WENOVectorInvariantDefault",
+                "tracer_advection": "WENO1",
+                "closure": "CATKE",
+                "tracers": [
+                  "T",
+                  "S"
+                ],
+                "viscosity": null,
+                "diffusivity": null,
+                "coriolis": "HydrostaticSphericalCoriolis",
+                "buoyancy": "SeawaterBuoyancy(TEOS10)",
+                "timestepper": "SplitRungeKutta3",
+                "free_surface": "SplitExplicitFreeSurface",
+                "pressure_solver": null,
+                "pressure_preconditioner": null,
+                "pressure_max_iterations": null,
+                "pressure_reltol": null,
+                "pressure_abstol": null,
+                "pressure_diagnostics": false,
+                "pressure_preserve_residual": false,
+                "pressure_check_true_residual": false,
+                "pressure_preconditioner_check": false,
+                "initial_condition_seed": 1234,
+                "dt": 60,
+                "free_surface_substeps": 30,
+                "extend_free_surface_halos": true,
+                "warmup_steps": 2,
+                "samples": 5,
+                "time_steps": 10,
+                "profile": false,
+                "scaling_type": "weak",
+                "baseline_ranks": 1,
+                "execution_mode": "baseline",
+                "tracer_advection_order": 1,
+                "execution_adapter": {
+                  "api_version": 1,
+                  "id": "direct",
+                  "version": "1",
+                  "mode": "baseline",
+                  "timing_contract": "oceananigans/timestep_window/v1",
+                  "source_sha256": "f0b9ef009ba197c5eb5027d7b0c05aac84eff486c88482b23859d193d566130e",
+                  "options": {}
+                }
+              }
+            }
+          ],
+          "resource_requests": [
+            {
+              "cases": [
+                "2_ranks"
+              ],
+              "ranks": 2,
+              "active_gpus": 2,
+              "submission": [
+                "sbatch",
+                "--parsable",
+                "--job-name=bench_gpu_weak_scaling_weno1",
+                "--nodes=1",
+                "--ntasks=2",
+                "--ntasks-per-node=2",
+                "--cpus-per-task=8",
+                "--output=/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/preflight/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/2_ranks/allocation.out",
+                "--account=def-fpoulin",
+                "--time=00:15:00",
+                "--gpus-per-task=h100:1",
+                "--mem=128G",
+                "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/preflight/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/2_ranks/allocation.sh"
+              ]
+            }
+          ],
+          "reporting_job": "26184258"
+        },
+        {
+          "path": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/preflight/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/suite.json",
+          "series": "gpu_weak_scaling_weno9",
+          "cases": [
+            {
+              "id": "2_ranks",
+              "series": "gpu_weak_scaling_weno9",
+              "ranks": 2,
+              "grid_name": "mpi_validation",
+              "partition": [
+                2,
+                1,
+                1
+              ],
+              "state": "PENDING",
+              "details": "(None); estimated start N/A (scheduler timezone)",
+              "job_id": "26184269",
+              "configuration": {
+                "series": "gpu_weak_scaling_weno9",
+                "model_type": "HydrostaticFreeSurfaceModel",
+                "device": "GPU",
+                "ranks": 2,
+                "threads_per_rank": 1,
+                "grid_name": "mpi_validation",
+                "global_resolution": [
+                  96,
+                  48,
+                  16
+                ],
+                "grid_type": "LatitudeLongitudeGrid",
+                "partition": [
+                  2,
+                  1,
+                  1
+                ],
+                "x_sizes": [
+                  48,
+                  48
+                ],
+                "y_sizes": [
+                  48
+                ],
+                "float_type": "Float64",
+                "momentum_advection": "WENOVectorInvariantDefault",
+                "tracer_advection": "WENO9",
+                "closure": "CATKE",
+                "tracers": [
+                  "T",
+                  "S"
+                ],
+                "viscosity": null,
+                "diffusivity": null,
+                "coriolis": "HydrostaticSphericalCoriolis",
+                "buoyancy": "SeawaterBuoyancy(TEOS10)",
+                "timestepper": "SplitRungeKutta3",
+                "free_surface": "SplitExplicitFreeSurface",
+                "pressure_solver": null,
+                "pressure_preconditioner": null,
+                "pressure_max_iterations": null,
+                "pressure_reltol": null,
+                "pressure_abstol": null,
+                "pressure_diagnostics": false,
+                "pressure_preserve_residual": false,
+                "pressure_check_true_residual": false,
+                "pressure_preconditioner_check": false,
+                "initial_condition_seed": 1234,
+                "dt": 60,
+                "free_surface_substeps": 30,
+                "extend_free_surface_halos": true,
+                "warmup_steps": 2,
+                "samples": 5,
+                "time_steps": 10,
+                "profile": false,
+                "scaling_type": "weak",
+                "baseline_ranks": 1,
+                "execution_mode": "baseline",
+                "tracer_advection_order": 9,
+                "execution_adapter": {
+                  "api_version": 1,
+                  "id": "direct",
+                  "version": "1",
+                  "mode": "baseline",
+                  "timing_contract": "oceananigans/timestep_window/v1",
+                  "source_sha256": "f0b9ef009ba197c5eb5027d7b0c05aac84eff486c88482b23859d193d566130e",
+                  "options": {}
+                }
+              }
+            }
+          ],
+          "resource_requests": [
+            {
+              "cases": [
+                "2_ranks"
+              ],
+              "ranks": 2,
+              "active_gpus": 2,
+              "submission": [
+                "sbatch",
+                "--parsable",
+                "--job-name=bench_gpu_weak_scaling_weno9",
+                "--nodes=1",
+                "--ntasks=2",
+                "--ntasks-per-node=2",
+                "--cpus-per-task=8",
+                "--output=/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/preflight/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/2_ranks/allocation.out",
+                "--account=def-fpoulin",
+                "--time=00:15:00",
+                "--gpus-per-task=h100:1",
+                "--mem=128G",
+                "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/preflight/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/2_ranks/allocation.sh"
+              ]
+            }
+          ],
+          "reporting_job": "26184270"
+        }
+      ]
+    },
+    "study": {
+      "manifest": {
+        "schema_version": 1,
+        "repository": "/home/anditse/Oceananigans.jl",
+        "source_state": {
+          "src": "d5508871f683736c780f117d61f0d519ee1682f3c7b89d07702bf0353652fa34",
+          "benchmarking/src": "97ea203caab582857d5c2c8d065defad11f76bd3d2ef70cfacc0bca1bf1c23ce",
+          "benchmarking/scripts": "7d1f9a43fcb6b7019e0a06739f7ba329d64fd22bf809d9bde1e546d8748e29b2",
+          "benchmarking/server": "10e15062034a9ac64d2d382a3ad4f0506ac6af9e83b84a93d586eb0c75e92415",
+          "Project.toml": "94b7d69f59a0beb2f2c65a3debaaf2b6008de7dfebf3268d34169f88d159ea5a",
+          "benchmarking/Project.toml": "3bdd2df640dada8e35f964de2d6042a806795af962e64e56bd9262fbef334643"
+        },
+        "created_at": "2026-11-04T23:00:58.331904+00:00",
+        "state": "SUBMITTED",
+        "commit": true,
+        "selections": [
+          {
+            "model": "HydrostaticFreeSurfaceModel",
+            "mode": "baseline",
+            "machine": "nibi",
+            "backend": "slurm",
+            "folder": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline",
+            "destination": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi",
+            "series": [
+              "gpu_weak_scaling_weno1",
+              "gpu_weak_scaling_weno9"
+            ],
+            "cases": 12
+          }
+        ],
+        "frozen_state": {
+          "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1": "4501d7e7b4dbd583ec0f7adb453dc77f86d927fcb1fd889878c152e1711ba073",
+          "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9": "f1ddf85436e7d08235a1e9dec15a062c3431d849433139a08c40c2bd93a741f9"
+        },
+        "publish_root": "/home/anditse/Oceananigans.jl/benchmarking/results",
+        "reference_root": "/home/anditse/Oceananigans.jl/benchmarking/results",
+        "outcomes": {
+          "PENDING": 12
+        },
+        "updated_at": "2026-11-04T23:02:15.715967+00:00",
+        "allocations": {}
+      },
+      "suites": [
+        {
+          "path": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/suite.json",
+          "series": "gpu_weak_scaling_weno1",
+          "cases": [
+            {
+              "id": "1_ranks",
+              "series": "gpu_weak_scaling_weno1",
+              "ranks": 1,
+              "grid_name": "super_fine",
+              "partition": [
+                1,
+                1,
+                1
+              ],
+              "state": "PENDING",
+              "details": "(Dependency); estimated start N/A (scheduler timezone)",
+              "job_id": "26184436",
+              "configuration": {
+                "series": "gpu_weak_scaling_weno1",
+                "model_type": "HydrostaticFreeSurfaceModel",
+                "device": "GPU",
+                "ranks": 1,
+                "threads_per_rank": 1,
+                "grid_name": "super_fine",
+                "global_resolution": [
+                  1440,
+                  720,
+                  200
+                ],
+                "grid_type": "LatitudeLongitudeGrid",
+                "partition": [
+                  1,
+                  1,
+                  1
+                ],
+                "x_sizes": [
+                  1440
+                ],
+                "y_sizes": [
+                  720
+                ],
+                "float_type": "Float64",
+                "momentum_advection": "WENOVectorInvariantDefault",
+                "tracer_advection": "WENO1",
+                "closure": "CATKE",
+                "tracers": [
+                  "T",
+                  "S"
+                ],
+                "viscosity": null,
+                "diffusivity": null,
+                "coriolis": "HydrostaticSphericalCoriolis",
+                "buoyancy": "SeawaterBuoyancy(TEOS10)",
+                "timestepper": "SplitRungeKutta3",
+                "free_surface": "SplitExplicitFreeSurface",
+                "pressure_solver": null,
+                "pressure_preconditioner": null,
+                "pressure_max_iterations": null,
+                "pressure_reltol": null,
+                "pressure_abstol": null,
+                "pressure_diagnostics": false,
+                "pressure_preserve_residual": false,
+                "pressure_check_true_residual": false,
+                "pressure_preconditioner_check": false,
+                "initial_condition_seed": 1234,
+                "dt": 60,
+                "free_surface_substeps": 30,
+                "extend_free_surface_halos": true,
+                "warmup_steps": 2,
+                "samples": 5,
+                "time_steps": 10,
+                "profile": false,
+                "scaling_type": "weak",
+                "baseline_ranks": 1,
+                "execution_mode": "baseline",
+                "tracer_advection_order": 1,
+                "execution_adapter": {
+                  "api_version": 1,
+                  "id": "direct",
+                  "version": "1",
+                  "mode": "baseline",
+                  "timing_contract": "oceananigans/timestep_window/v1",
+                  "source_sha256": "f0b9ef009ba197c5eb5027d7b0c05aac84eff486c88482b23859d193d566130e",
+                  "options": {}
+                }
+              }
+            },
+            {
+              "id": "2_ranks",
+              "series": "gpu_weak_scaling_weno1",
+              "ranks": 2,
+              "grid_name": "super_fine_2x_cells",
+              "partition": [
+                2,
+                1,
+                1
+              ],
+              "state": "PENDING",
+              "details": "(Dependency); estimated start N/A (scheduler timezone)",
+              "job_id": "26184438",
+              "configuration": {
+                "series": "gpu_weak_scaling_weno1",
+                "model_type": "HydrostaticFreeSurfaceModel",
+                "device": "GPU",
+                "ranks": 2,
+                "threads_per_rank": 1,
+                "grid_name": "super_fine_2x_cells",
+                "global_resolution": [
+                  2880,
+                  720,
+                  200
+                ],
+                "grid_type": "LatitudeLongitudeGrid",
+                "partition": [
+                  2,
+                  1,
+                  1
+                ],
+                "x_sizes": [
+                  1440,
+                  1440
+                ],
+                "y_sizes": [
+                  720
+                ],
+                "float_type": "Float64",
+                "momentum_advection": "WENOVectorInvariantDefault",
+                "tracer_advection": "WENO1",
+                "closure": "CATKE",
+                "tracers": [
+                  "T",
+                  "S"
+                ],
+                "viscosity": null,
+                "diffusivity": null,
+                "coriolis": "HydrostaticSphericalCoriolis",
+                "buoyancy": "SeawaterBuoyancy(TEOS10)",
+                "timestepper": "SplitRungeKutta3",
+                "free_surface": "SplitExplicitFreeSurface",
+                "pressure_solver": null,
+                "pressure_preconditioner": null,
+                "pressure_max_iterations": null,
+                "pressure_reltol": null,
+                "pressure_abstol": null,
+                "pressure_diagnostics": false,
+                "pressure_preserve_residual": false,
+                "pressure_check_true_residual": false,
+                "pressure_preconditioner_check": false,
+                "initial_condition_seed": 1234,
+                "dt": 30.0,
+                "free_surface_substeps": 30,
+                "extend_free_surface_halos": true,
+                "warmup_steps": 2,
+                "samples": 5,
+                "time_steps": 10,
+                "profile": false,
+                "scaling_type": "weak",
+                "baseline_ranks": 1,
+                "execution_mode": "baseline",
+                "tracer_advection_order": 1,
+                "execution_adapter": {
+                  "api_version": 1,
+                  "id": "direct",
+                  "version": "1",
+                  "mode": "baseline",
+                  "timing_contract": "oceananigans/timestep_window/v1",
+                  "source_sha256": "f0b9ef009ba197c5eb5027d7b0c05aac84eff486c88482b23859d193d566130e",
+                  "options": {}
+                }
+              }
+            },
+            {
+              "id": "4_ranks",
+              "series": "gpu_weak_scaling_weno1",
+              "ranks": 4,
+              "grid_name": "super_fine_4x_cells",
+              "partition": [
+                2,
+                2,
+                1
+              ],
+              "state": "PENDING",
+              "details": "(Dependency); estimated start N/A (scheduler timezone)",
+              "job_id": "26184439",
+              "configuration": {
+                "series": "gpu_weak_scaling_weno1",
+                "model_type": "HydrostaticFreeSurfaceModel",
+                "device": "GPU",
+                "ranks": 4,
+                "threads_per_rank": 1,
+                "grid_name": "super_fine_4x_cells",
+                "global_resolution": [
+                  2880,
+                  1440,
+                  200
+                ],
+                "grid_type": "LatitudeLongitudeGrid",
+                "partition": [
+                  2,
+                  2,
+                  1
+                ],
+                "x_sizes": [
+                  1440,
+                  1440
+                ],
+                "y_sizes": [
+                  720,
+                  720
+                ],
+                "float_type": "Float64",
+                "momentum_advection": "WENOVectorInvariantDefault",
+                "tracer_advection": "WENO1",
+                "closure": "CATKE",
+                "tracers": [
+                  "T",
+                  "S"
+                ],
+                "viscosity": null,
+                "diffusivity": null,
+                "coriolis": "HydrostaticSphericalCoriolis",
+                "buoyancy": "SeawaterBuoyancy(TEOS10)",
+                "timestepper": "SplitRungeKutta3",
+                "free_surface": "SplitExplicitFreeSurface",
+                "pressure_solver": null,
+                "pressure_preconditioner": null,
+                "pressure_max_iterations": null,
+                "pressure_reltol": null,
+                "pressure_abstol": null,
+                "pressure_diagnostics": false,
+                "pressure_preserve_residual": false,
+                "pressure_check_true_residual": false,
+                "pressure_preconditioner_check": false,
+                "initial_condition_seed": 1234,
+                "dt": 30.0,
+                "free_surface_substeps": 30,
+                "extend_free_surface_halos": true,
+                "warmup_steps": 2,
+                "samples": 5,
+                "time_steps": 10,
+                "profile": false,
+                "scaling_type": "weak",
+                "baseline_ranks": 1,
+                "execution_mode": "baseline",
+                "tracer_advection_order": 1,
+                "execution_adapter": {
+                  "api_version": 1,
+                  "id": "direct",
+                  "version": "1",
+                  "mode": "baseline",
+                  "timing_contract": "oceananigans/timestep_window/v1",
+                  "source_sha256": "f0b9ef009ba197c5eb5027d7b0c05aac84eff486c88482b23859d193d566130e",
+                  "options": {}
+                }
+              }
+            },
+            {
+              "id": "8_ranks",
+              "series": "gpu_weak_scaling_weno1",
+              "ranks": 8,
+              "grid_name": "super_fine_8x_cells",
+              "partition": [
+                4,
+                2,
+                1
+              ],
+              "state": "PENDING",
+              "details": "(Dependency); estimated start N/A (scheduler timezone)",
+              "job_id": "26184440",
+              "configuration": {
+                "series": "gpu_weak_scaling_weno1",
+                "model_type": "HydrostaticFreeSurfaceModel",
+                "device": "GPU",
+                "ranks": 8,
+                "threads_per_rank": 1,
+                "grid_name": "super_fine_8x_cells",
+                "global_resolution": [
+                  5760,
+                  1440,
+                  200
+                ],
+                "grid_type": "LatitudeLongitudeGrid",
+                "partition": [
+                  4,
+                  2,
+                  1
+                ],
+                "x_sizes": [
+                  1440,
+                  1440,
+                  1440,
+                  1440
+                ],
+                "y_sizes": [
+                  720,
+                  720
+                ],
+                "float_type": "Float64",
+                "momentum_advection": "WENOVectorInvariantDefault",
+                "tracer_advection": "WENO1",
+                "closure": "CATKE",
+                "tracers": [
+                  "T",
+                  "S"
+                ],
+                "viscosity": null,
+                "diffusivity": null,
+                "coriolis": "HydrostaticSphericalCoriolis",
+                "buoyancy": "SeawaterBuoyancy(TEOS10)",
+                "timestepper": "SplitRungeKutta3",
+                "free_surface": "SplitExplicitFreeSurface",
+                "pressure_solver": null,
+                "pressure_preconditioner": null,
+                "pressure_max_iterations": null,
+                "pressure_reltol": null,
+                "pressure_abstol": null,
+                "pressure_diagnostics": false,
+                "pressure_preserve_residual": false,
+                "pressure_check_true_residual": false,
+                "pressure_preconditioner_check": false,
+                "initial_condition_seed": 1234,
+                "dt": 15.0,
+                "free_surface_substeps": 30,
+                "extend_free_surface_halos": true,
+                "warmup_steps": 2,
+                "samples": 5,
+                "time_steps": 10,
+                "profile": false,
+                "scaling_type": "weak",
+                "baseline_ranks": 1,
+                "execution_mode": "baseline",
+                "tracer_advection_order": 1,
+                "execution_adapter": {
+                  "api_version": 1,
+                  "id": "direct",
+                  "version": "1",
+                  "mode": "baseline",
+                  "timing_contract": "oceananigans/timestep_window/v1",
+                  "source_sha256": "f0b9ef009ba197c5eb5027d7b0c05aac84eff486c88482b23859d193d566130e",
+                  "options": {}
+                }
+              }
+            },
+            {
+              "id": "16_ranks",
+              "series": "gpu_weak_scaling_weno1",
+              "ranks": 16,
+              "grid_name": "super_fine_16x_cells",
+              "partition": [
+                4,
+                4,
+                1
+              ],
+              "state": "PENDING",
+              "details": "(Dependency); estimated start N/A (scheduler timezone)",
+              "job_id": "26184441",
+              "configuration": {
+                "series": "gpu_weak_scaling_weno1",
+                "model_type": "HydrostaticFreeSurfaceModel",
+                "device": "GPU",
+                "ranks": 16,
+                "threads_per_rank": 1,
+                "grid_name": "super_fine_16x_cells",
+                "global_resolution": [
+                  5760,
+                  2880,
+                  200
+                ],
+                "grid_type": "LatitudeLongitudeGrid",
+                "partition": [
+                  4,
+                  4,
+                  1
+                ],
+                "x_sizes": [
+                  1440,
+                  1440,
+                  1440,
+                  1440
+                ],
+                "y_sizes": [
+                  720,
+                  720,
+                  720,
+                  720
+                ],
+                "float_type": "Float64",
+                "momentum_advection": "WENOVectorInvariantDefault",
+                "tracer_advection": "WENO1",
+                "closure": "CATKE",
+                "tracers": [
+                  "T",
+                  "S"
+                ],
+                "viscosity": null,
+                "diffusivity": null,
+                "coriolis": "HydrostaticSphericalCoriolis",
+                "buoyancy": "SeawaterBuoyancy(TEOS10)",
+                "timestepper": "SplitRungeKutta3",
+                "free_surface": "SplitExplicitFreeSurface",
+                "pressure_solver": null,
+                "pressure_preconditioner": null,
+                "pressure_max_iterations": null,
+                "pressure_reltol": null,
+                "pressure_abstol": null,
+                "pressure_diagnostics": false,
+                "pressure_preserve_residual": false,
+                "pressure_check_true_residual": false,
+                "pressure_preconditioner_check": false,
+                "initial_condition_seed": 1234,
+                "dt": 15.0,
+                "free_surface_substeps": 30,
+                "extend_free_surface_halos": true,
+                "warmup_steps": 2,
+                "samples": 5,
+                "time_steps": 10,
+                "profile": false,
+                "scaling_type": "weak",
+                "baseline_ranks": 1,
+                "execution_mode": "baseline",
+                "tracer_advection_order": 1,
+                "execution_adapter": {
+                  "api_version": 1,
+                  "id": "direct",
+                  "version": "1",
+                  "mode": "baseline",
+                  "timing_contract": "oceananigans/timestep_window/v1",
+                  "source_sha256": "f0b9ef009ba197c5eb5027d7b0c05aac84eff486c88482b23859d193d566130e",
+                  "options": {}
+                }
+              }
+            },
+            {
+              "id": "32_ranks",
+              "series": "gpu_weak_scaling_weno1",
+              "ranks": 32,
+              "grid_name": "super_fine_32x_cells",
+              "partition": [
+                8,
+                4,
+                1
+              ],
+              "state": "PENDING",
+              "details": "(Dependency); estimated start N/A (scheduler timezone)",
+              "job_id": "26184442",
+              "configuration": {
+                "series": "gpu_weak_scaling_weno1",
+                "model_type": "HydrostaticFreeSurfaceModel",
+                "device": "GPU",
+                "ranks": 32,
+                "threads_per_rank": 1,
+                "grid_name": "super_fine_32x_cells",
+                "global_resolution": [
+                  11520,
+                  2880,
+                  200
+                ],
+                "grid_type": "LatitudeLongitudeGrid",
+                "partition": [
+                  8,
+                  4,
+                  1
+                ],
+                "x_sizes": [
+                  1440,
+                  1440,
+                  1440,
+                  1440,
+                  1440,
+                  1440,
+                  1440,
+                  1440
+                ],
+                "y_sizes": [
+                  720,
+                  720,
+                  720,
+                  720
+                ],
+                "float_type": "Float64",
+                "momentum_advection": "WENOVectorInvariantDefault",
+                "tracer_advection": "WENO1",
+                "closure": "CATKE",
+                "tracers": [
+                  "T",
+                  "S"
+                ],
+                "viscosity": null,
+                "diffusivity": null,
+                "coriolis": "HydrostaticSphericalCoriolis",
+                "buoyancy": "SeawaterBuoyancy(TEOS10)",
+                "timestepper": "SplitRungeKutta3",
+                "free_surface": "SplitExplicitFreeSurface",
+                "pressure_solver": null,
+                "pressure_preconditioner": null,
+                "pressure_max_iterations": null,
+                "pressure_reltol": null,
+                "pressure_abstol": null,
+                "pressure_diagnostics": false,
+                "pressure_preserve_residual": false,
+                "pressure_check_true_residual": false,
+                "pressure_preconditioner_check": false,
+                "initial_condition_seed": 1234,
+                "dt": 7.5,
+                "free_surface_substeps": 30,
+                "extend_free_surface_halos": true,
+                "warmup_steps": 2,
+                "samples": 5,
+                "time_steps": 10,
+                "profile": false,
+                "scaling_type": "weak",
+                "baseline_ranks": 1,
+                "execution_mode": "baseline",
+                "tracer_advection_order": 1,
+                "execution_adapter": {
+                  "api_version": 1,
+                  "id": "direct",
+                  "version": "1",
+                  "mode": "baseline",
+                  "timing_contract": "oceananigans/timestep_window/v1",
+                  "source_sha256": "f0b9ef009ba197c5eb5027d7b0c05aac84eff486c88482b23859d193d566130e",
+                  "options": {}
+                }
+              }
+            }
+          ],
+          "resource_requests": [
+            {
+              "cases": [
+                "1_ranks"
+              ],
+              "ranks": 1,
+              "active_gpus": 1,
+              "submission": [
+                "sbatch",
+                "--parsable",
+                "--job-name=bench_gpu_weak_scaling_weno1",
+                "--nodes=1",
+                "--ntasks=1",
+                "--ntasks-per-node=1",
+                "--cpus-per-task=8",
+                "--output=/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/1_ranks/allocation.out",
+                "--account=def-fpoulin",
+                "--time=00:30:00",
+                "--gpus-per-task=h100:1",
+                "--mem=128G",
+                "--kill-on-invalid-dep=yes",
+                "--dependency=afterok:26184254:26184269",
+                "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/1_ranks/allocation.sh"
+              ]
+            },
+            {
+              "cases": [
+                "2_ranks"
+              ],
+              "ranks": 2,
+              "active_gpus": 2,
+              "submission": [
+                "sbatch",
+                "--parsable",
+                "--job-name=bench_gpu_weak_scaling_weno1",
+                "--nodes=1",
+                "--ntasks=2",
+                "--ntasks-per-node=2",
+                "--cpus-per-task=8",
+                "--output=/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/2_ranks/allocation.out",
+                "--account=def-fpoulin",
+                "--time=00:30:00",
+                "--gpus-per-task=h100:1",
+                "--mem=128G",
+                "--kill-on-invalid-dep=yes",
+                "--dependency=afterok:26184254:26184269",
+                "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/2_ranks/allocation.sh"
+              ]
+            },
+            {
+              "cases": [
+                "4_ranks"
+              ],
+              "ranks": 4,
+              "active_gpus": 4,
+              "submission": [
+                "sbatch",
+                "--parsable",
+                "--job-name=bench_gpu_weak_scaling_weno1",
+                "--nodes=1",
+                "--ntasks=4",
+                "--ntasks-per-node=4",
+                "--cpus-per-task=8",
+                "--output=/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/4_ranks/allocation.out",
+                "--account=def-fpoulin",
+                "--time=00:30:00",
+                "--gpus-per-task=h100:1",
+                "--mem=128G",
+                "--kill-on-invalid-dep=yes",
+                "--dependency=afterok:26184254:26184269",
+                "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/4_ranks/allocation.sh"
+              ]
+            },
+            {
+              "cases": [
+                "8_ranks"
+              ],
+              "ranks": 8,
+              "active_gpus": 8,
+              "submission": [
+                "sbatch",
+                "--parsable",
+                "--job-name=bench_gpu_weak_scaling_weno1",
+                "--nodes=1",
+                "--ntasks=8",
+                "--ntasks-per-node=8",
+                "--cpus-per-task=8",
+                "--output=/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/8_ranks/allocation.out",
+                "--account=def-fpoulin",
+                "--time=00:30:00",
+                "--gpus-per-task=h100:1",
+                "--mem=0",
+                "--kill-on-invalid-dep=yes",
+                "--dependency=afterok:26184254:26184269",
+                "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/8_ranks/allocation.sh"
+              ]
+            },
+            {
+              "cases": [
+                "16_ranks"
+              ],
+              "ranks": 16,
+              "active_gpus": 16,
+              "submission": [
+                "sbatch",
+                "--parsable",
+                "--job-name=bench_gpu_weak_scaling_weno1",
+                "--nodes=2",
+                "--ntasks=16",
+                "--ntasks-per-node=8",
+                "--cpus-per-task=8",
+                "--output=/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/16_ranks/allocation.out",
+                "--account=def-fpoulin",
+                "--time=00:30:00",
+                "--gpus-per-task=h100:1",
+                "--mem=0",
+                "--kill-on-invalid-dep=yes",
+                "--dependency=afterok:26184254:26184269",
+                "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/16_ranks/allocation.sh"
+              ]
+            },
+            {
+              "cases": [
+                "32_ranks"
+              ],
+              "ranks": 32,
+              "active_gpus": 32,
+              "submission": [
+                "sbatch",
+                "--parsable",
+                "--job-name=bench_gpu_weak_scaling_weno1",
+                "--nodes=4",
+                "--ntasks=32",
+                "--ntasks-per-node=8",
+                "--cpus-per-task=8",
+                "--output=/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/32_ranks/allocation.out",
+                "--account=def-fpoulin",
+                "--time=00:30:00",
+                "--gpus-per-task=h100:1",
+                "--mem=0",
+                "--kill-on-invalid-dep=yes",
+                "--dependency=afterok:26184254:26184269",
+                "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/32_ranks/allocation.sh"
+              ]
+            }
+          ],
+          "reporting_job": "26184443"
+        },
+        {
+          "path": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/suite.json",
+          "series": "gpu_weak_scaling_weno9",
+          "cases": [
+            {
+              "id": "1_ranks",
+              "series": "gpu_weak_scaling_weno9",
+              "ranks": 1,
+              "grid_name": "super_fine",
+              "partition": [
+                1,
+                1,
+                1
+              ],
+              "state": "PENDING",
+              "details": "(Dependency); estimated start N/A (scheduler timezone)",
+              "job_id": "26184445",
+              "configuration": {
+                "series": "gpu_weak_scaling_weno9",
+                "model_type": "HydrostaticFreeSurfaceModel",
+                "device": "GPU",
+                "ranks": 1,
+                "threads_per_rank": 1,
+                "grid_name": "super_fine",
+                "global_resolution": [
+                  1440,
+                  720,
+                  200
+                ],
+                "grid_type": "LatitudeLongitudeGrid",
+                "partition": [
+                  1,
+                  1,
+                  1
+                ],
+                "x_sizes": [
+                  1440
+                ],
+                "y_sizes": [
+                  720
+                ],
+                "float_type": "Float64",
+                "momentum_advection": "WENOVectorInvariantDefault",
+                "tracer_advection": "WENO9",
+                "closure": "CATKE",
+                "tracers": [
+                  "T",
+                  "S"
+                ],
+                "viscosity": null,
+                "diffusivity": null,
+                "coriolis": "HydrostaticSphericalCoriolis",
+                "buoyancy": "SeawaterBuoyancy(TEOS10)",
+                "timestepper": "SplitRungeKutta3",
+                "free_surface": "SplitExplicitFreeSurface",
+                "pressure_solver": null,
+                "pressure_preconditioner": null,
+                "pressure_max_iterations": null,
+                "pressure_reltol": null,
+                "pressure_abstol": null,
+                "pressure_diagnostics": false,
+                "pressure_preserve_residual": false,
+                "pressure_check_true_residual": false,
+                "pressure_preconditioner_check": false,
+                "initial_condition_seed": 1234,
+                "dt": 60,
+                "free_surface_substeps": 30,
+                "extend_free_surface_halos": true,
+                "warmup_steps": 2,
+                "samples": 5,
+                "time_steps": 10,
+                "profile": false,
+                "scaling_type": "weak",
+                "baseline_ranks": 1,
+                "execution_mode": "baseline",
+                "tracer_advection_order": 9,
+                "execution_adapter": {
+                  "api_version": 1,
+                  "id": "direct",
+                  "version": "1",
+                  "mode": "baseline",
+                  "timing_contract": "oceananigans/timestep_window/v1",
+                  "source_sha256": "f0b9ef009ba197c5eb5027d7b0c05aac84eff486c88482b23859d193d566130e",
+                  "options": {}
+                }
+              }
+            },
+            {
+              "id": "2_ranks",
+              "series": "gpu_weak_scaling_weno9",
+              "ranks": 2,
+              "grid_name": "super_fine_2x_cells",
+              "partition": [
+                2,
+                1,
+                1
+              ],
+              "state": "PENDING",
+              "details": "(Dependency); estimated start N/A (scheduler timezone)",
+              "job_id": "26184446",
+              "configuration": {
+                "series": "gpu_weak_scaling_weno9",
+                "model_type": "HydrostaticFreeSurfaceModel",
+                "device": "GPU",
+                "ranks": 2,
+                "threads_per_rank": 1,
+                "grid_name": "super_fine_2x_cells",
+                "global_resolution": [
+                  2880,
+                  720,
+                  200
+                ],
+                "grid_type": "LatitudeLongitudeGrid",
+                "partition": [
+                  2,
+                  1,
+                  1
+                ],
+                "x_sizes": [
+                  1440,
+                  1440
+                ],
+                "y_sizes": [
+                  720
+                ],
+                "float_type": "Float64",
+                "momentum_advection": "WENOVectorInvariantDefault",
+                "tracer_advection": "WENO9",
+                "closure": "CATKE",
+                "tracers": [
+                  "T",
+                  "S"
+                ],
+                "viscosity": null,
+                "diffusivity": null,
+                "coriolis": "HydrostaticSphericalCoriolis",
+                "buoyancy": "SeawaterBuoyancy(TEOS10)",
+                "timestepper": "SplitRungeKutta3",
+                "free_surface": "SplitExplicitFreeSurface",
+                "pressure_solver": null,
+                "pressure_preconditioner": null,
+                "pressure_max_iterations": null,
+                "pressure_reltol": null,
+                "pressure_abstol": null,
+                "pressure_diagnostics": false,
+                "pressure_preserve_residual": false,
+                "pressure_check_true_residual": false,
+                "pressure_preconditioner_check": false,
+                "initial_condition_seed": 1234,
+                "dt": 30.0,
+                "free_surface_substeps": 30,
+                "extend_free_surface_halos": true,
+                "warmup_steps": 2,
+                "samples": 5,
+                "time_steps": 10,
+                "profile": false,
+                "scaling_type": "weak",
+                "baseline_ranks": 1,
+                "execution_mode": "baseline",
+                "tracer_advection_order": 9,
+                "execution_adapter": {
+                  "api_version": 1,
+                  "id": "direct",
+                  "version": "1",
+                  "mode": "baseline",
+                  "timing_contract": "oceananigans/timestep_window/v1",
+                  "source_sha256": "f0b9ef009ba197c5eb5027d7b0c05aac84eff486c88482b23859d193d566130e",
+                  "options": {}
+                }
+              }
+            },
+            {
+              "id": "4_ranks",
+              "series": "gpu_weak_scaling_weno9",
+              "ranks": 4,
+              "grid_name": "super_fine_4x_cells",
+              "partition": [
+                2,
+                2,
+                1
+              ],
+              "state": "PENDING",
+              "details": "(Dependency); estimated start N/A (scheduler timezone)",
+              "job_id": "26184447",
+              "configuration": {
+                "series": "gpu_weak_scaling_weno9",
+                "model_type": "HydrostaticFreeSurfaceModel",
+                "device": "GPU",
+                "ranks": 4,
+                "threads_per_rank": 1,
+                "grid_name": "super_fine_4x_cells",
+                "global_resolution": [
+                  2880,
+                  1440,
+                  200
+                ],
+                "grid_type": "LatitudeLongitudeGrid",
+                "partition": [
+                  2,
+                  2,
+                  1
+                ],
+                "x_sizes": [
+                  1440,
+                  1440
+                ],
+                "y_sizes": [
+                  720,
+                  720
+                ],
+                "float_type": "Float64",
+                "momentum_advection": "WENOVectorInvariantDefault",
+                "tracer_advection": "WENO9",
+                "closure": "CATKE",
+                "tracers": [
+                  "T",
+                  "S"
+                ],
+                "viscosity": null,
+                "diffusivity": null,
+                "coriolis": "HydrostaticSphericalCoriolis",
+                "buoyancy": "SeawaterBuoyancy(TEOS10)",
+                "timestepper": "SplitRungeKutta3",
+                "free_surface": "SplitExplicitFreeSurface",
+                "pressure_solver": null,
+                "pressure_preconditioner": null,
+                "pressure_max_iterations": null,
+                "pressure_reltol": null,
+                "pressure_abstol": null,
+                "pressure_diagnostics": false,
+                "pressure_preserve_residual": false,
+                "pressure_check_true_residual": false,
+                "pressure_preconditioner_check": false,
+                "initial_condition_seed": 1234,
+                "dt": 30.0,
+                "free_surface_substeps": 30,
+                "extend_free_surface_halos": true,
+                "warmup_steps": 2,
+                "samples": 5,
+                "time_steps": 10,
+                "profile": false,
+                "scaling_type": "weak",
+                "baseline_ranks": 1,
+                "execution_mode": "baseline",
+                "tracer_advection_order": 9,
+                "execution_adapter": {
+                  "api_version": 1,
+                  "id": "direct",
+                  "version": "1",
+                  "mode": "baseline",
+                  "timing_contract": "oceananigans/timestep_window/v1",
+                  "source_sha256": "f0b9ef009ba197c5eb5027d7b0c05aac84eff486c88482b23859d193d566130e",
+                  "options": {}
+                }
+              }
+            },
+            {
+              "id": "8_ranks",
+              "series": "gpu_weak_scaling_weno9",
+              "ranks": 8,
+              "grid_name": "super_fine_8x_cells",
+              "partition": [
+                4,
+                2,
+                1
+              ],
+              "state": "PENDING",
+              "details": "(Dependency); estimated start N/A (scheduler timezone)",
+              "job_id": "26184448",
+              "configuration": {
+                "series": "gpu_weak_scaling_weno9",
+                "model_type": "HydrostaticFreeSurfaceModel",
+                "device": "GPU",
+                "ranks": 8,
+                "threads_per_rank": 1,
+                "grid_name": "super_fine_8x_cells",
+                "global_resolution": [
+                  5760,
+                  1440,
+                  200
+                ],
+                "grid_type": "LatitudeLongitudeGrid",
+                "partition": [
+                  4,
+                  2,
+                  1
+                ],
+                "x_sizes": [
+                  1440,
+                  1440,
+                  1440,
+                  1440
+                ],
+                "y_sizes": [
+                  720,
+                  720
+                ],
+                "float_type": "Float64",
+                "momentum_advection": "WENOVectorInvariantDefault",
+                "tracer_advection": "WENO9",
+                "closure": "CATKE",
+                "tracers": [
+                  "T",
+                  "S"
+                ],
+                "viscosity": null,
+                "diffusivity": null,
+                "coriolis": "HydrostaticSphericalCoriolis",
+                "buoyancy": "SeawaterBuoyancy(TEOS10)",
+                "timestepper": "SplitRungeKutta3",
+                "free_surface": "SplitExplicitFreeSurface",
+                "pressure_solver": null,
+                "pressure_preconditioner": null,
+                "pressure_max_iterations": null,
+                "pressure_reltol": null,
+                "pressure_abstol": null,
+                "pressure_diagnostics": false,
+                "pressure_preserve_residual": false,
+                "pressure_check_true_residual": false,
+                "pressure_preconditioner_check": false,
+                "initial_condition_seed": 1234,
+                "dt": 15.0,
+                "free_surface_substeps": 30,
+                "extend_free_surface_halos": true,
+                "warmup_steps": 2,
+                "samples": 5,
+                "time_steps": 10,
+                "profile": false,
+                "scaling_type": "weak",
+                "baseline_ranks": 1,
+                "execution_mode": "baseline",
+                "tracer_advection_order": 9,
+                "execution_adapter": {
+                  "api_version": 1,
+                  "id": "direct",
+                  "version": "1",
+                  "mode": "baseline",
+                  "timing_contract": "oceananigans/timestep_window/v1",
+                  "source_sha256": "f0b9ef009ba197c5eb5027d7b0c05aac84eff486c88482b23859d193d566130e",
+                  "options": {}
+                }
+              }
+            },
+            {
+              "id": "16_ranks",
+              "series": "gpu_weak_scaling_weno9",
+              "ranks": 16,
+              "grid_name": "super_fine_16x_cells",
+              "partition": [
+                4,
+                4,
+                1
+              ],
+              "state": "PENDING",
+              "details": "(Dependency); estimated start N/A (scheduler timezone)",
+              "job_id": "26184449",
+              "configuration": {
+                "series": "gpu_weak_scaling_weno9",
+                "model_type": "HydrostaticFreeSurfaceModel",
+                "device": "GPU",
+                "ranks": 16,
+                "threads_per_rank": 1,
+                "grid_name": "super_fine_16x_cells",
+                "global_resolution": [
+                  5760,
+                  2880,
+                  200
+                ],
+                "grid_type": "LatitudeLongitudeGrid",
+                "partition": [
+                  4,
+                  4,
+                  1
+                ],
+                "x_sizes": [
+                  1440,
+                  1440,
+                  1440,
+                  1440
+                ],
+                "y_sizes": [
+                  720,
+                  720,
+                  720,
+                  720
+                ],
+                "float_type": "Float64",
+                "momentum_advection": "WENOVectorInvariantDefault",
+                "tracer_advection": "WENO9",
+                "closure": "CATKE",
+                "tracers": [
+                  "T",
+                  "S"
+                ],
+                "viscosity": null,
+                "diffusivity": null,
+                "coriolis": "HydrostaticSphericalCoriolis",
+                "buoyancy": "SeawaterBuoyancy(TEOS10)",
+                "timestepper": "SplitRungeKutta3",
+                "free_surface": "SplitExplicitFreeSurface",
+                "pressure_solver": null,
+                "pressure_preconditioner": null,
+                "pressure_max_iterations": null,
+                "pressure_reltol": null,
+                "pressure_abstol": null,
+                "pressure_diagnostics": false,
+                "pressure_preserve_residual": false,
+                "pressure_check_true_residual": false,
+                "pressure_preconditioner_check": false,
+                "initial_condition_seed": 1234,
+                "dt": 15.0,
+                "free_surface_substeps": 30,
+                "extend_free_surface_halos": true,
+                "warmup_steps": 2,
+                "samples": 5,
+                "time_steps": 10,
+                "profile": false,
+                "scaling_type": "weak",
+                "baseline_ranks": 1,
+                "execution_mode": "baseline",
+                "tracer_advection_order": 9,
+                "execution_adapter": {
+                  "api_version": 1,
+                  "id": "direct",
+                  "version": "1",
+                  "mode": "baseline",
+                  "timing_contract": "oceananigans/timestep_window/v1",
+                  "source_sha256": "f0b9ef009ba197c5eb5027d7b0c05aac84eff486c88482b23859d193d566130e",
+                  "options": {}
+                }
+              }
+            },
+            {
+              "id": "32_ranks",
+              "series": "gpu_weak_scaling_weno9",
+              "ranks": 32,
+              "grid_name": "super_fine_32x_cells",
+              "partition": [
+                8,
+                4,
+                1
+              ],
+              "state": "PENDING",
+              "details": "(Dependency); estimated start N/A (scheduler timezone)",
+              "job_id": "26184450",
+              "configuration": {
+                "series": "gpu_weak_scaling_weno9",
+                "model_type": "HydrostaticFreeSurfaceModel",
+                "device": "GPU",
+                "ranks": 32,
+                "threads_per_rank": 1,
+                "grid_name": "super_fine_32x_cells",
+                "global_resolution": [
+                  11520,
+                  2880,
+                  200
+                ],
+                "grid_type": "LatitudeLongitudeGrid",
+                "partition": [
+                  8,
+                  4,
+                  1
+                ],
+                "x_sizes": [
+                  1440,
+                  1440,
+                  1440,
+                  1440,
+                  1440,
+                  1440,
+                  1440,
+                  1440
+                ],
+                "y_sizes": [
+                  720,
+                  720,
+                  720,
+                  720
+                ],
+                "float_type": "Float64",
+                "momentum_advection": "WENOVectorInvariantDefault",
+                "tracer_advection": "WENO9",
+                "closure": "CATKE",
+                "tracers": [
+                  "T",
+                  "S"
+                ],
+                "viscosity": null,
+                "diffusivity": null,
+                "coriolis": "HydrostaticSphericalCoriolis",
+                "buoyancy": "SeawaterBuoyancy(TEOS10)",
+                "timestepper": "SplitRungeKutta3",
+                "free_surface": "SplitExplicitFreeSurface",
+                "pressure_solver": null,
+                "pressure_preconditioner": null,
+                "pressure_max_iterations": null,
+                "pressure_reltol": null,
+                "pressure_abstol": null,
+                "pressure_diagnostics": false,
+                "pressure_preserve_residual": false,
+                "pressure_check_true_residual": false,
+                "pressure_preconditioner_check": false,
+                "initial_condition_seed": 1234,
+                "dt": 7.5,
+                "free_surface_substeps": 30,
+                "extend_free_surface_halos": true,
+                "warmup_steps": 2,
+                "samples": 5,
+                "time_steps": 10,
+                "profile": false,
+                "scaling_type": "weak",
+                "baseline_ranks": 1,
+                "execution_mode": "baseline",
+                "tracer_advection_order": 9,
+                "execution_adapter": {
+                  "api_version": 1,
+                  "id": "direct",
+                  "version": "1",
+                  "mode": "baseline",
+                  "timing_contract": "oceananigans/timestep_window/v1",
+                  "source_sha256": "f0b9ef009ba197c5eb5027d7b0c05aac84eff486c88482b23859d193d566130e",
+                  "options": {}
+                }
+              }
+            }
+          ],
+          "resource_requests": [
+            {
+              "cases": [
+                "1_ranks"
+              ],
+              "ranks": 1,
+              "active_gpus": 1,
+              "submission": [
+                "sbatch",
+                "--parsable",
+                "--job-name=bench_gpu_weak_scaling_weno9",
+                "--nodes=1",
+                "--ntasks=1",
+                "--ntasks-per-node=1",
+                "--cpus-per-task=8",
+                "--output=/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/1_ranks/allocation.out",
+                "--account=def-fpoulin",
+                "--time=00:30:00",
+                "--gpus-per-task=h100:1",
+                "--mem=128G",
+                "--kill-on-invalid-dep=yes",
+                "--dependency=afterok:26184254:26184269",
+                "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/1_ranks/allocation.sh"
+              ]
+            },
+            {
+              "cases": [
+                "2_ranks"
+              ],
+              "ranks": 2,
+              "active_gpus": 2,
+              "submission": [
+                "sbatch",
+                "--parsable",
+                "--job-name=bench_gpu_weak_scaling_weno9",
+                "--nodes=1",
+                "--ntasks=2",
+                "--ntasks-per-node=2",
+                "--cpus-per-task=8",
+                "--output=/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/2_ranks/allocation.out",
+                "--account=def-fpoulin",
+                "--time=00:30:00",
+                "--gpus-per-task=h100:1",
+                "--mem=128G",
+                "--kill-on-invalid-dep=yes",
+                "--dependency=afterok:26184254:26184269",
+                "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/2_ranks/allocation.sh"
+              ]
+            },
+            {
+              "cases": [
+                "4_ranks"
+              ],
+              "ranks": 4,
+              "active_gpus": 4,
+              "submission": [
+                "sbatch",
+                "--parsable",
+                "--job-name=bench_gpu_weak_scaling_weno9",
+                "--nodes=1",
+                "--ntasks=4",
+                "--ntasks-per-node=4",
+                "--cpus-per-task=8",
+                "--output=/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/4_ranks/allocation.out",
+                "--account=def-fpoulin",
+                "--time=00:30:00",
+                "--gpus-per-task=h100:1",
+                "--mem=128G",
+                "--kill-on-invalid-dep=yes",
+                "--dependency=afterok:26184254:26184269",
+                "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/4_ranks/allocation.sh"
+              ]
+            },
+            {
+              "cases": [
+                "8_ranks"
+              ],
+              "ranks": 8,
+              "active_gpus": 8,
+              "submission": [
+                "sbatch",
+                "--parsable",
+                "--job-name=bench_gpu_weak_scaling_weno9",
+                "--nodes=1",
+                "--ntasks=8",
+                "--ntasks-per-node=8",
+                "--cpus-per-task=8",
+                "--output=/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/8_ranks/allocation.out",
+                "--account=def-fpoulin",
+                "--time=00:30:00",
+                "--gpus-per-task=h100:1",
+                "--mem=0",
+                "--kill-on-invalid-dep=yes",
+                "--dependency=afterok:26184254:26184269",
+                "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/8_ranks/allocation.sh"
+              ]
+            },
+            {
+              "cases": [
+                "16_ranks"
+              ],
+              "ranks": 16,
+              "active_gpus": 16,
+              "submission": [
+                "sbatch",
+                "--parsable",
+                "--job-name=bench_gpu_weak_scaling_weno9",
+                "--nodes=2",
+                "--ntasks=16",
+                "--ntasks-per-node=8",
+                "--cpus-per-task=8",
+                "--output=/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/16_ranks/allocation.out",
+                "--account=def-fpoulin",
+                "--time=00:30:00",
+                "--gpus-per-task=h100:1",
+                "--mem=0",
+                "--kill-on-invalid-dep=yes",
+                "--dependency=afterok:26184254:26184269",
+                "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/16_ranks/allocation.sh"
+              ]
+            },
+            {
+              "cases": [
+                "32_ranks"
+              ],
+              "ranks": 32,
+              "active_gpus": 32,
+              "submission": [
+                "sbatch",
+                "--parsable",
+                "--job-name=bench_gpu_weak_scaling_weno9",
+                "--nodes=4",
+                "--ntasks=32",
+                "--ntasks-per-node=8",
+                "--cpus-per-task=8",
+                "--output=/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/32_ranks/allocation.out",
+                "--account=def-fpoulin",
+                "--time=00:30:00",
+                "--gpus-per-task=h100:1",
+                "--mem=0",
+                "--kill-on-invalid-dep=yes",
+                "--dependency=afterok:26184254:26184269",
+                "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/32_ranks/allocation.sh"
+              ]
+            }
+          ],
+          "reporting_job": "26184451"
+        }
+      ]
+    }
+  },
+  "validation": {
+    "controller_tests": 87,
+    "controller_result": "PASS with python/3.11 and scipy-stack/2025a; initial run lacked Matplotlib",
+    "final_focused_tests": 4,
+    "focused_result": "PASS",
+    "shell_syntax": "PASS",
+    "matched_numerical_settings_between_orders": "PASS except requested tracer order",
+    "slurm_test_only": "PASS for 1 and 32 GPUs",
+    "gpu_mpi_validation": "PENDING",
+    "highest_completed_gpu_count": 0
+  },
+  "queue": {
+    "command": [
+      "squeue",
+      "-h",
+      "-j",
+      "26184254,26184258,26184269,26184270,26184436,26184438,26184439,26184440,26184441,26184442,26184443,26184445,26184446,26184447,26184448,26184449,26184450,26184451",
+      "-o",
+      "%i|%T|%D|%C|%l|%b|%R|%S"
+    ],
+    "output": "26184254|PENDING|1|16|15:00|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)|N/A\n26184258|PENDING|1|1|30:00|N/A|(Dependency)|N/A\n26184269|PENDING|1|16|15:00|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)|N/A\n26184270|PENDING|1|1|30:00|N/A|(Dependency)|N/A\n26184436|PENDING|1|8|30:00|N/A|(Dependency)|N/A\n26184438|PENDING|1|16|30:00|N/A|(Dependency)|N/A\n26184439|PENDING|1|32|30:00|N/A|(Dependency)|N/A\n26184440|PENDING|1|64|30:00|N/A|(Dependency)|N/A\n26184441|PENDING|2|128|30:00|N/A|(Dependency)|N/A\n26184442|PENDING|4|256|30:00|N/A|(Dependency)|N/A\n26184443|PENDING|1|1|30:00|N/A|(Dependency)|N/A\n26184445|PENDING|1|8|30:00|N/A|(Dependency)|N/A\n26184446|PENDING|1|16|30:00|N/A|(Dependency)|N/A\n26184447|PENDING|1|32|30:00|N/A|(Dependency)|N/A\n26184448|PENDING|1|64|30:00|N/A|(Dependency)|N/A\n26184449|PENDING|2|128|30:00|N/A|(Dependency)|N/A\n26184450|PENDING|4|256|30:00|N/A|(Dependency)|N/A\n26184451|PENDING|1|1|30:00|N/A|(Dependency)|N/A\n"
+  },
+  "accounting": {
+    "command": [
+      "sacct",
+      "-X",
+      "-n",
+      "-P",
+      "-j",
+      "26184254,26184258,26184269,26184270,26184436,26184438,26184439,26184440,26184441,26184442,26184443,26184445,26184446,26184447,26184448,26184449,26184450,26184451",
+      "--format=JobIDRaw,State%40,Elapsed,Timelimit,ReqTRES%120,Submit,Start,End"
+    ],
+    "output": "26184254|PENDING|00:00:00|00:15:00|billing=24400,cpu=16,gres/gpu:h100=2,gres/gpu=2,mem=128G,node=1|2026-11-04T17:59:49|Unknown|Unknown\n26184258|PENDING|00:00:00|00:30:00|billing=1000,cpu=1,mem=4G,node=1|2026-11-04T17:59:52|Unknown|Unknown\n26184269|PENDING|00:00:00|00:15:00|billing=24400,cpu=16,gres/gpu:h100=2,gres/gpu=2,mem=128G,node=1|2026-11-04T17:59:54|Unknown|Unknown\n26184270|PENDING|00:00:00|00:30:00|billing=1000,cpu=1,mem=4G,node=1|2026-11-04T17:59:54|Unknown|Unknown\n26184436|PENDING|00:00:00|00:30:00|billing=12200,cpu=8,gres/gpu:h100=1,gres/gpu=1,mem=128G,node=1|2026-11-04T18:01:52|Unknown|Unknown\n26184438|PENDING|00:00:00|00:30:00|billing=24400,cpu=16,gres/gpu:h100=2,gres/gpu=2,mem=128G,node=1|2026-11-04T18:01:52|Unknown|Unknown\n26184439|PENDING|00:00:00|00:30:00|billing=48800,cpu=32,gres/gpu:h100=4,gres/gpu=4,mem=128G,node=1|2026-11-04T18:01:54|Unknown|Unknown\n26184440|PENDING|00:00:00|00:30:00|billing=97600,cpu=64,gres/gpu:h100=8,gres/gpu=8,mem=2000G,node=1|2026-11-04T18:01:55|Unknown|Unknown\n26184441|PENDING|00:00:00|00:30:00|billing=195200,cpu=128,gres/gpu:h100=16,gres/gpu=16,mem=4000G,node=2|2026-11-04T18:01:57|Unknown|Unknown\n26184442|PENDING|00:00:00|00:30:00|billing=390400,cpu=256,gres/gpu:h100=32,gres/gpu=32,mem=8000G,node=4|2026-11-04T18:01:57|Unknown|Unknown\n26184443|PENDING|00:00:00|00:30:00|billing=1000,cpu=1,mem=4G,node=1|2026-11-04T18:01:57|Unknown|Unknown\n26184445|PENDING|00:00:00|00:30:00|billing=12200,cpu=8,gres/gpu:h100=1,gres/gpu=1,mem=128G,node=1|2026-11-04T18:02:00|Unknown|Unknown\n26184446|PENDING|00:00:00|00:30:00|billing=24400,cpu=16,gres/gpu:h100=2,gres/gpu=2,mem=128G,node=1|2026-11-04T18:02:02|Unknown|Unknown\n26184447|PENDING|00:00:00|00:30:00|billing=48800,cpu=32,gres/gpu:h100=4,gres/gpu=4,mem=128G,node=1|2026-11-04T18:02:02|Unknown|Unknown\n26184448|PENDING|00:00:00|00:30:00|billing=97600,cpu=64,gres/gpu:h100=8,gres/gpu=8,mem=2000G,node=1|2026-11-04T18:02:02|Unknown|Unknown\n26184449|PENDING|00:00:00|00:30:00|billing=195200,cpu=128,gres/gpu:h100=16,gres/gpu=16,mem=4000G,node=2|2026-11-04T18:02:04|Unknown|Unknown\n26184450|PENDING|00:00:00|00:30:00|billing=390400,cpu=256,gres/gpu:h100=32,gres/gpu=32,mem=8000G,node=4|2026-11-04T18:02:05|Unknown|Unknown\n26184451|PENDING|00:00:00|00:30:00|billing=1000,cpu=1,mem=4G,node=1|2026-11-04T18:02:07|Unknown|Unknown\n"
+  },
+  "older_study_maintenance": {
+    "created_at": "2026-11-04T22:44:54.793753+00:00",
+    "study": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission",
+    "before_source_state": {
+      "src": "d5508871f683736c780f117d61f0d519ee1682f3c7b89d07702bf0353652fa34",
+      "benchmarking/src": "0bdd480a669c883322f3685b6ca118b32c25bb3e59fc23af82167ee881cbfcd0",
+      "benchmarking/scripts": "7d1f9a43fcb6b7019e0a06739f7ba329d64fd22bf809d9bde1e546d8748e29b2",
+      "benchmarking/server": "c017a3f92dc1e9e7d10f1b09d71e5ee5324663449dd7147adc8b64ef7a2af4aa",
+      "Project.toml": "94b7d69f59a0beb2f2c65a3debaaf2b6008de7dfebf3268d34169f88d159ea5a",
+      "benchmarking/Project.toml": "3bdd2df640dada8e35f964de2d6042a806795af962e64e56bd9262fbef334643"
+    },
+    "before_frozen_state": {
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/baseline/gpu_resolution": "216c7e6b6263fd7881c0f803e3c6f2c9fd717d591f2058406643dd1bceed791e",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/baseline/gpu_scaling_default": "cbf653bdf5febf3bbeffe960cc4ff81db310e2a0ad769eac9d6503555ca57317",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/baseline/gpu_scaling_fine": "3888fec06d78385f8c50c37dac46a72eb649770efc4f9bde63101ab841ab4a31",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/baseline/gpu_nsight_scaling_default": "9ecdba2853fe91bb6e39c071ee226e44f9004bad46f1466a5e5c08f9ee9ebd79",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/baseline/gpu_nsight_scaling_fine": "cb2001bc7d80390569302788462c8b3f051a45f022a124e7bb039f94a401ad84",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/baseline/gpu_partition_fine": "dff98b43187323a3f3df874044874d2134e6df42230c459d30a630d3881e3cff",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling": "3c7b7196c4d94a9ead2b58af3c9b7d12c34a8c4cf77e31368779e65b9cac23dc",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/dagger/gpu_resolution": "c6c9a429ac2631ae0b3a8b1033059c1bc886f09c5b8ea08597f0886a6f7f1c78",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/dagger/gpu_scaling_default": "342966fe2919b688b216409f8c78a92c28b0cd80e25f00e4b3d2bdb77b5caf42",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/dagger/gpu_scaling_fine": "64f1594f254f6eacdee7d1bc530f318a90da78fb2c61059949f9984451531b79",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/dagger/gpu_nsight_scaling_default": "b050bec390a8418d98b405da253b78b2a2989f788f5c3e21365361521fb6852a",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/dagger/gpu_nsight_scaling_fine": "71a2b2aa845de98487de09d1532bae1563701dc762f73ad23d55678e6ec1e65a",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/dagger/gpu_partition_fine": "e45ff96837ce06b39083f1966a206c648af6f8a7305e3f22cf33cc3ba9b37a90",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/dagger/gpu_weak_scaling": "c40685316fd26c89b8508e192a04ea9138008b648d8fa652411d6e85e75ee56d",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/non_hydrostatic_models/nibi/baseline/gpu_resolution": "d5e494b7617a8583256b2bbba283947af914c7ad3ee077cfb75efb64c4bf3e2b",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/non_hydrostatic_models/nibi/baseline/gpu_scaling_default": "8e317b618a4dfca9c467ea3cd5b9559f99c237af3a5bc3a0f1ad22a77f662b34",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/non_hydrostatic_models/nibi/baseline/gpu_scaling_fine": "e451bf15eee3df7202b404b756af5f98f09e02bb0d3df37a3d2ce4b6f92673cc",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/non_hydrostatic_models/nibi/baseline/gpu_nsight_scaling_default": "392a7ff77c8b0cfa3f1f1de10260f814441383de2968f0939e6a93880c8d9726",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/non_hydrostatic_models/nibi/baseline/gpu_nsight_scaling_fine": "b436292ca8ba9889e1c8a1102f248d742682e711b434ec350df663ee634a2d1b",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/non_hydrostatic_models/nibi/baseline/gpu_partition_fine": "74f28bc673f79ae146aa957e764ff2cc06d83ace0e6d429cfeac0eceef5cf668",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/non_hydrostatic_models/nibi/baseline/gpu_weak_scaling": "34d6466c497d5f48c6ddbcba5118b69373d46337bc8385898f07e4f794e29118",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/non_hydrostatic_models/nibi/dagger/gpu_resolution": "2e1faa092344215a0b139d6330e845984931c2de6620d215810259711a8e34ac",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/non_hydrostatic_models/nibi/dagger/gpu_scaling_default": "052a68262f7b007ba22fcfcef5219618eea46b03c34f2321efb52d9dc77d206f",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/non_hydrostatic_models/nibi/dagger/gpu_scaling_fine": "e939ee59e439ba2ebed9a00ed52b125dd2205e51ce107afd14830fa6506b28f4",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/non_hydrostatic_models/nibi/dagger/gpu_nsight_scaling_default": "88e75f75241d37d1bedb9738d8f75b7288176d0cdce9a79dd41fe24181f9b866",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/non_hydrostatic_models/nibi/dagger/gpu_nsight_scaling_fine": "afc92e6da080bf0b23d616c2449c9c71d954e3bad4cc5bca955ac8e3c5f329ca",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/non_hydrostatic_models/nibi/dagger/gpu_partition_fine": "c2f8b14fa04a2665268d40308648cb0ddbc5ef5037e79423517d694e70cb1e3c",
+      "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/non_hydrostatic_models/nibi/dagger/gpu_weak_scaling": "ea15edcc5ed67e0d1cbbd762dbcfe628ed35725c6002afb940170b7f5520ffaf"
+    },
+    "before_queue": "26073497|PENDING|1022138|2026-11-03T14:13:52|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073498|PENDING|1022138|2026-11-03T14:13:52|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073499|PENDING|1022138|2026-11-03T14:13:53|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073500|PENDING|1480487|2026-11-03T14:13:53|N/A|(Dependency)\n26073502|PENDING|1022138|2026-11-03T14:13:55|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073503|PENDING|1022252|2026-11-03T14:13:56|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073504|PENDING|1022480|2026-11-03T14:13:56|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073505|PENDING|1023293|2026-11-03T14:13:56|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073508|PENDING|1480487|2026-11-03T14:13:57|N/A|(Dependency)\n26073509|PENDING|1022138|2026-11-03T14:13:58|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073510|PENDING|1022252|2026-11-03T14:13:58|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073511|PENDING|1022480|2026-11-03T14:13:59|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073513|PENDING|1023293|2026-11-03T14:13:59|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073515|PENDING|1480487|2026-11-03T14:14:00|N/A|(Dependency)\n26073517|PENDING|1022138|2026-11-03T14:14:01|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073518|PENDING|1022252|2026-11-03T14:14:01|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073519|PENDING|1022480|2026-11-03T14:14:02|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073521|PENDING|1023293|2026-11-03T14:14:03|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073524|PENDING|1480487|2026-11-03T14:14:04|N/A|(Dependency)\n26073527|PENDING|1022138|2026-11-03T14:14:05|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073528|PENDING|1022252|2026-11-03T14:14:05|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073529|PENDING|1022480|2026-11-03T14:14:06|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073531|PENDING|1023293|2026-11-03T14:14:06|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073533|PENDING|1480487|2026-11-03T14:14:07|N/A|(Dependency)\n26073537|PENDING|1480487|2026-11-03T14:14:09|N/A|(Dependency)\n26073538|PENDING|1022138|2026-11-03T14:14:10|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073540|PENDING|1022480|2026-11-03T14:14:11|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073543|PENDING|1480487|2026-11-03T14:14:12|N/A|(Dependency)\n26073545|PENDING|1022138|2026-11-03T14:14:13|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073546|PENDING|1022138|2026-11-03T14:14:13|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073547|PENDING|1022138|2026-11-03T14:14:13|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073548|PENDING|1480487|2026-11-03T14:14:14|N/A|(Dependency)\n26073550|PENDING|1022138|2026-11-03T14:14:15|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073551|PENDING|1022252|2026-11-03T14:14:16|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073552|PENDING|1022480|2026-11-03T14:14:16|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073554|PENDING|1023293|2026-11-03T14:14:16|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073557|PENDING|1480487|2026-11-03T14:14:18|N/A|(Dependency)\n26073558|PENDING|1022138|2026-11-03T14:14:19|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073559|PENDING|1022252|2026-11-03T14:14:19|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073560|PENDING|1022480|2026-11-03T14:14:19|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073561|PENDING|1023293|2026-11-03T14:14:19|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073563|PENDING|1480487|2026-11-03T14:14:20|N/A|(Dependency)\n26073564|PENDING|1022138|2026-11-03T14:14:20|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073565|PENDING|1022252|2026-11-03T14:14:21|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073567|PENDING|1022480|2026-11-03T14:14:21|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073568|PENDING|1023293|2026-11-03T14:14:22|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073571|PENDING|1480487|2026-11-03T14:14:22|N/A|(Dependency)\n26073573|PENDING|1022138|2026-11-03T14:14:23|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073574|PENDING|1022252|2026-11-03T14:14:23|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073575|PENDING|1022480|2026-11-03T14:14:24|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073577|PENDING|1023293|2026-11-03T14:14:24|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073579|PENDING|1480487|2026-11-03T14:14:25|N/A|(Dependency)\n26073581|PENDING|1024586|2026-11-03T14:14:26|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073582|PENDING|1480487|2026-11-03T14:14:27|N/A|(Dependency)\n26073584|PENDING|1022138|2026-11-03T14:14:28|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073586|PENDING|1022480|2026-11-03T14:14:28|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073587|PENDING|1024586|2026-11-03T14:14:29|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073588|PENDING|1480487|2026-11-03T14:14:30|N/A|(Dependency)\n26073591|PENDING|1022138|2026-11-03T14:14:30|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073592|PENDING|1022138|2026-11-03T14:14:30|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073594|PENDING|1022138|2026-11-03T14:14:31|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073596|PENDING|1480487|2026-11-03T14:14:31|N/A|(Dependency)\n26073597|PENDING|1022138|2026-11-03T14:14:32|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073598|PENDING|1022252|2026-11-03T14:14:32|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073599|PENDING|1022480|2026-11-03T14:14:32|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073600|PENDING|1023293|2026-11-03T14:14:32|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073602|PENDING|1024586|2026-11-03T14:14:33|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073603|PENDING|1480487|2026-11-03T14:14:33|N/A|(Dependency)\n26073604|PENDING|1022138|2026-11-03T14:14:33|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073605|PENDING|1022252|2026-11-03T14:14:33|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073607|PENDING|1022480|2026-11-03T14:14:34|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073608|PENDING|1023293|2026-11-03T14:14:34|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073609|PENDING|1024586|2026-11-03T14:14:34|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073611|PENDING|1480487|2026-11-03T14:14:34|N/A|(Dependency)\n26073612|PENDING|1022138|2026-11-03T14:14:36|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073614|PENDING|1022252|2026-11-03T14:14:36|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073615|PENDING|1022480|2026-11-03T14:14:36|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073616|PENDING|1023293|2026-11-03T14:14:37|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073618|PENDING|1024586|2026-11-03T14:14:37|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073619|PENDING|1480487|2026-11-03T14:14:37|N/A|(Dependency)\n26073620|PENDING|1022138|2026-11-03T14:14:38|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073621|PENDING|1022252|2026-11-03T14:14:38|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073623|PENDING|1022480|2026-11-03T14:14:38|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073624|PENDING|1023293|2026-11-03T14:14:39|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073625|PENDING|1024586|2026-11-03T14:14:39|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073627|PENDING|1480487|2026-11-03T14:14:39|N/A|(Dependency)\n26073629|PENDING|1024586|2026-11-03T14:14:40|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073630|PENDING|1024586|2026-11-03T14:14:41|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073631|PENDING|1024586|2026-11-03T14:14:41|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073633|PENDING|1024586|2026-11-03T14:14:42|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073635|PENDING|1480487|2026-11-03T14:14:42|N/A|(Dependency)\n26073636|PENDING|1022138|2026-11-03T14:14:42|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073637|PENDING|1022480|2026-11-03T14:14:42|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073638|PENDING|1024586|2026-11-03T14:14:43|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073640|PENDING|1480487|2026-11-03T14:14:43|N/A|(Dependency)\n26073642|PENDING|1022138|2026-11-03T14:14:44|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073643|PENDING|1022138|2026-11-03T14:14:44|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073644|PENDING|1022138|2026-11-03T14:14:44|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073645|PENDING|1480487|2026-11-03T14:14:45|N/A|(Dependency)\n26073647|PENDING|1022138|2026-11-03T14:14:45|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073649|PENDING|1022252|2026-11-03T14:14:46|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073650|PENDING|1022479|2026-11-03T14:14:46|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073651|PENDING|1023293|2026-11-03T14:14:47|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073652|PENDING|1024586|2026-11-03T14:14:47|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073654|PENDING|1480487|2026-11-03T14:14:47|N/A|(Dependency)\n26073655|PENDING|1022138|2026-11-03T14:14:48|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073656|PENDING|1022252|2026-11-03T14:14:48|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073658|PENDING|1022479|2026-11-03T14:14:48|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073659|PENDING|1023293|2026-11-03T14:14:48|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073661|PENDING|1024586|2026-11-03T14:14:49|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073662|PENDING|1480487|2026-11-03T14:14:49|N/A|(Dependency)\n26073663|PENDING|1022138|2026-11-03T14:14:49|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073664|PENDING|1022252|2026-11-03T14:14:50|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073666|PENDING|1022479|2026-11-03T14:14:50|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073667|PENDING|1023293|2026-11-03T14:14:51|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073668|PENDING|1024586|2026-11-03T14:14:51|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073669|PENDING|1480487|2026-11-03T14:14:51|N/A|(Dependency)\n26073670|PENDING|1022138|2026-11-03T14:14:52|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073672|PENDING|1022252|2026-11-03T14:14:52|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073673|PENDING|1022479|2026-11-03T14:14:52|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073674|PENDING|1023293|2026-11-03T14:14:52|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073676|PENDING|1024586|2026-11-03T14:14:53|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073677|PENDING|1480487|2026-11-03T14:14:53|N/A|(Dependency)\n26073678|PENDING|1024586|2026-11-03T14:14:53|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073679|PENDING|1024586|2026-11-03T14:14:53|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073680|PENDING|1024586|2026-11-03T14:14:53|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073681|PENDING|1024586|2026-11-03T14:14:54|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073682|PENDING|1480487|2026-11-03T14:14:54|N/A|(Dependency)\n26073685|PENDING|1022138|2026-11-03T14:14:55|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073686|PENDING|1022479|2026-11-03T14:14:55|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073687|PENDING|1024586|2026-11-03T14:14:55|N/A|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073688|PENDING|1480487|2026-11-03T14:14:55|N/A|(Dependency)\n26073506|PENDING|1024587|2026-11-03T14:13:57|2026-11-05T00:49:45|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073514|PENDING|1024587|2026-11-03T14:14:00|2026-11-05T01:20:00|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073523|PENDING|1024587|2026-11-03T14:14:03|2026-11-05T01:50:00|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073532|PENDING|1024587|2026-11-03T14:14:07|2026-11-05T02:20:00|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073536|PENDING|1024587|2026-11-03T14:14:09|2026-11-05T02:50:00|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073542|PENDING|1024587|2026-11-03T14:14:11|2026-11-05T03:50:00|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073555|PENDING|1024587|2026-11-03T14:14:17|2026-11-05T04:20:00|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073562|PENDING|1024587|2026-11-03T14:14:19|2026-11-05T04:50:00|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073570|PENDING|1024587|2026-11-03T14:14:22|2026-11-05T05:20:00|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n26073578|PENDING|1024586|2026-11-03T14:14:25|2026-11-05T05:50:00|(ReqNodeNotAvail, UnavailableNodes:g11,u3)\n",
+    "job_ids": [
+      "26073497",
+      "26073498",
+      "26073499",
+      "26073500",
+      "26073502",
+      "26073503",
+      "26073504",
+      "26073505",
+      "26073506",
+      "26073508",
+      "26073509",
+      "26073510",
+      "26073511",
+      "26073513",
+      "26073514",
+      "26073515",
+      "26073517",
+      "26073518",
+      "26073519",
+      "26073521",
+      "26073523",
+      "26073524",
+      "26073527",
+      "26073528",
+      "26073529",
+      "26073531",
+      "26073532",
+      "26073533",
+      "26073536",
+      "26073537",
+      "26073538",
+      "26073540",
+      "26073542",
+      "26073543",
+      "26073545",
+      "26073546",
+      "26073547",
+      "26073548",
+      "26073550",
+      "26073551",
+      "26073552",
+      "26073554",
+      "26073555",
+      "26073557",
+      "26073558",
+      "26073559",
+      "26073560",
+      "26073561",
+      "26073562",
+      "26073563",
+      "26073564",
+      "26073565",
+      "26073567",
+      "26073568",
+      "26073570",
+      "26073571",
+      "26073573",
+      "26073574",
+      "26073575",
+      "26073577",
+      "26073578",
+      "26073579",
+      "26073581",
+      "26073582",
+      "26073584",
+      "26073586",
+      "26073587",
+      "26073588",
+      "26073591",
+      "26073592",
+      "26073594",
+      "26073596",
+      "26073597",
+      "26073598",
+      "26073599",
+      "26073600",
+      "26073602",
+      "26073603",
+      "26073604",
+      "26073605",
+      "26073607",
+      "26073608",
+      "26073609",
+      "26073611",
+      "26073612",
+      "26073614",
+      "26073615",
+      "26073616",
+      "26073618",
+      "26073619",
+      "26073620",
+      "26073621",
+      "26073623",
+      "26073624",
+      "26073625",
+      "26073627",
+      "26073629",
+      "26073630",
+      "26073631",
+      "26073633",
+      "26073635",
+      "26073636",
+      "26073637",
+      "26073638",
+      "26073640",
+      "26073642",
+      "26073643",
+      "26073644",
+      "26073645",
+      "26073647",
+      "26073649",
+      "26073650",
+      "26073651",
+      "26073652",
+      "26073654",
+      "26073655",
+      "26073656",
+      "26073658",
+      "26073659",
+      "26073661",
+      "26073662",
+      "26073663",
+      "26073664",
+      "26073666",
+      "26073667",
+      "26073668",
+      "26073669",
+      "26073670",
+      "26073672",
+      "26073673",
+      "26073674",
+      "26073676",
+      "26073677",
+      "26073678",
+      "26073679",
+      "26073680",
+      "26073681",
+      "26073682",
+      "26073685",
+      "26073686",
+      "26073687",
+      "26073688"
+    ],
+    "guard_update_reason": "Add new weak-scaling worker settings while preserving original captured executables and library source for the queued study.",
+    "hold": {
+      "args": [
+        "scontrol",
+        "hold",
+        "26073497,26073498,26073499,26073500,26073502,26073503,26073504,26073505,26073506,26073508,26073509,26073510,26073511,26073513,26073514,26073515,26073517,26073518,26073519,26073521,26073523,26073524,26073527,26073528,26073529,26073531,26073532,26073533,26073536,26073537,26073538,26073540,26073542,26073543,26073545,26073546,26073547,26073548,26073550,26073551,26073552,26073554,26073555,26073557,26073558,26073559,26073560,26073561,26073562,26073563,26073564,26073565,26073567,26073568,26073570,26073571,26073573,26073574,26073575,26073577,26073578,26073579,26073581,26073582,26073584,26073586,26073587,26073588,26073591,26073592,26073594,26073596,26073597,26073598,26073599,26073600,26073602,26073603,26073604,26073605,26073607,26073608,26073609,26073611,26073612,26073614,26073615,26073616,26073618,26073619,26073620,26073621,26073623,26073624,26073625,26073627,26073629,26073630,26073631,26073633,26073635,26073636,26073637,26073638,26073640,26073642,26073643,26073644,26073645,26073647,26073649,26073650,26073651,26073652,26073654,26073655,26073656,26073658,26073659,26073661,26073662,26073663,26073664,26073666,26073667,26073668,26073669,26073670,26073672,26073673,26073674,26073676,26073677,26073678,26073679,26073680,26073681,26073682,26073685,26073686,26073687,26073688"
+      ],
+      "returncode": 0,
+      "output": ""
+    },
+    "snapshots_verified_at": "2026-11-04T22:54:39.758664+00:00",
+    "all_28_frozen_suites_unchanged": true,
+    "live_library_and_model_helpers_unchanged": true,
+    "shared_environment_unchanged": true,
+    "after_source_state": {
+      "src": "d5508871f683736c780f117d61f0d519ee1682f3c7b89d07702bf0353652fa34",
+      "benchmarking/src": "97ea203caab582857d5c2c8d065defad11f76bd3d2ef70cfacc0bca1bf1c23ce",
+      "benchmarking/scripts": "7d1f9a43fcb6b7019e0a06739f7ba329d64fd22bf809d9bde1e546d8748e29b2",
+      "benchmarking/server": "10e15062034a9ac64d2d382a3ad4f0506ac6af9e83b84a93d586eb0c75e92415",
+      "Project.toml": "94b7d69f59a0beb2f2c65a3debaaf2b6008de7dfebf3268d34169f88d159ea5a",
+      "benchmarking/Project.toml": "3bdd2df640dada8e35f964de2d6042a806795af962e64e56bd9262fbef334643"
+    },
+    "code_commit": "bbb0a5ded9be36533aada024bdcdb4820b74ce16",
+    "source_checks_restored": true,
+    "release": {
+      "args": [
+        "scontrol",
+        "release",
+        "26073497,26073498,26073499,26073500,26073502,26073503,26073504,26073505,26073506,26073508,26073509,26073510,26073511,26073513,26073514,26073515,26073517,26073518,26073519,26073521,26073523,26073524,26073527,26073528,26073529,26073531,26073532,26073533,26073536,26073537,26073538,26073540,26073542,26073543,26073545,26073546,26073547,26073548,26073550,26073551,26073552,26073554,26073555,26073557,26073558,26073559,26073560,26073561,26073562,26073563,26073564,26073565,26073567,26073568,26073570,26073571,26073573,26073574,26073575,26073577,26073578,26073579,26073581,26073582,26073584,26073586,26073587,26073588,26073591,26073592,26073594,26073596,26073597,26073598,26073599,26073600,26073602,26073603,26073604,26073605,26073607,26073608,26073609,26073611,26073612,26073614,26073615,26073616,26073618,26073619,26073620,26073621,26073623,26073624,26073625,26073627,26073629,26073630,26073631,26073633,26073635,26073636,26073637,26073638,26073640,26073642,26073643,26073644,26073645,26073647,26073649,26073650,26073651,26073652,26073654,26073655,26073656,26073658,26073659,26073661,26073662,26073663,26073664,26073666,26073667,26073668,26073669,26073670,26073672,26073673,26073674,26073676,26073677,26073678,26073679,26073680,26073681,26073682,26073685,26073686,26073687,26073688"
+      ],
+      "returncode": 0,
+      "output": ""
+    },
+    "after_queue": "26073497|PENDING|1025612|2026-11-03T14:13:52|N/A|(Priority)\n26073498|PENDING|1025612|2026-11-03T14:13:52|N/A|(Priority)\n26073499|PENDING|1025612|2026-11-03T14:13:53|N/A|(Priority)\n26073500|PENDING|1479193|2026-11-03T14:13:53|N/A|(Dependency)\n26073502|PENDING|1025612|2026-11-03T14:13:55|N/A|(Priority)\n26073503|PENDING|1025726|2026-11-03T14:13:56|N/A|(Priority)\n26073504|PENDING|1025954|2026-11-03T14:13:56|N/A|(Priority)\n26073505|PENDING|1026767|2026-11-03T14:13:56|N/A|(Priority)\n26073506|PENDING|1028060|2026-11-03T14:13:57|N/A|(Priority)\n26073508|PENDING|1479193|2026-11-03T14:13:57|N/A|(Dependency)\n26073509|PENDING|1025612|2026-11-03T14:13:58|N/A|(Priority)\n26073510|PENDING|1025726|2026-11-03T14:13:58|N/A|(Priority)\n26073511|PENDING|1025954|2026-11-03T14:13:59|N/A|(Priority)\n26073513|PENDING|1026767|2026-11-03T14:13:59|N/A|(Priority)\n26073514|PENDING|1028060|2026-11-03T14:14:00|N/A|(Priority)\n26073515|PENDING|1479193|2026-11-03T14:14:00|N/A|(Dependency)\n26073517|PENDING|1025612|2026-11-03T14:14:01|N/A|(Priority)\n26073518|PENDING|1025726|2026-11-03T14:14:01|N/A|(Priority)\n26073519|PENDING|1025954|2026-11-03T14:14:02|N/A|(Priority)\n26073521|PENDING|1026767|2026-11-03T14:14:03|N/A|(Priority)\n26073523|PENDING|1028060|2026-11-03T14:14:03|N/A|(Priority)\n26073524|PENDING|1479193|2026-11-03T14:14:04|N/A|(Dependency)\n26073527|PENDING|1025612|2026-11-03T14:14:05|N/A|(Priority)\n26073528|PENDING|1025726|2026-11-03T14:14:05|N/A|(Priority)\n26073529|PENDING|1025954|2026-11-03T14:14:06|N/A|(Priority)\n26073531|PENDING|1026767|2026-11-03T14:14:06|N/A|(Priority)\n26073532|PENDING|1028060|2026-11-03T14:14:07|N/A|(Priority)\n26073533|PENDING|1479193|2026-11-03T14:14:07|N/A|(Dependency)\n26073536|PENDING|1028060|2026-11-03T14:14:09|N/A|(Priority)\n26073537|PENDING|1479193|2026-11-03T14:14:09|N/A|(Dependency)\n26073538|PENDING|1025612|2026-11-03T14:14:10|N/A|(Priority)\n26073540|PENDING|1025954|2026-11-03T14:14:11|N/A|(Priority)\n26073542|PENDING|1028060|2026-11-03T14:14:11|N/A|(Priority)\n26073543|PENDING|1479193|2026-11-03T14:14:12|N/A|(Dependency)\n26073545|PENDING|1025612|2026-11-03T14:14:13|N/A|(Priority)\n26073546|PENDING|1025612|2026-11-03T14:14:13|N/A|(Priority)\n26073547|PENDING|1025612|2026-11-03T14:14:13|N/A|(Priority)\n26073548|PENDING|1479193|2026-11-03T14:14:14|N/A|(Dependency)\n26073550|PENDING|1025612|2026-11-03T14:14:15|N/A|(Priority)\n26073551|PENDING|1025726|2026-11-03T14:14:16|N/A|(Priority)\n26073552|PENDING|1025954|2026-11-03T14:14:16|N/A|(Priority)\n26073554|PENDING|1026767|2026-11-03T14:14:16|N/A|(Priority)\n26073555|PENDING|1028060|2026-11-03T14:14:17|N/A|(Priority)\n26073557|PENDING|1479193|2026-11-03T14:14:18|N/A|(Dependency)\n26073558|PENDING|1025612|2026-11-03T14:14:19|N/A|(Priority)\n26073559|PENDING|1025726|2026-11-03T14:14:19|N/A|(Priority)\n26073560|PENDING|1025954|2026-11-03T14:14:19|N/A|(Priority)\n26073561|PENDING|1026767|2026-11-03T14:14:19|N/A|(Priority)\n26073562|PENDING|1028060|2026-11-03T14:14:19|N/A|(Priority)\n26073563|PENDING|1479193|2026-11-03T14:14:20|N/A|(Dependency)\n26073564|PENDING|1025612|2026-11-03T14:14:20|N/A|(Priority)\n26073565|PENDING|1025726|2026-11-03T14:14:21|N/A|(Priority)\n26073567|PENDING|1025954|2026-11-03T14:14:21|N/A|(Priority)\n26073568|PENDING|1026767|2026-11-03T14:14:22|N/A|(Priority)\n26073570|PENDING|1028060|2026-11-03T14:14:22|N/A|(Priority)\n26073571|PENDING|1479193|2026-11-03T14:14:22|N/A|(Dependency)\n26073573|PENDING|1025612|2026-11-03T14:14:23|N/A|(Priority)\n26073574|PENDING|1025726|2026-11-03T14:14:23|N/A|(Priority)\n26073575|PENDING|1025954|2026-11-03T14:14:24|N/A|(Priority)\n26073577|PENDING|1026767|2026-11-03T14:14:24|N/A|(Priority)\n26073578|PENDING|1028060|2026-11-03T14:14:25|N/A|(Priority)\n26073579|PENDING|1479193|2026-11-03T14:14:25|N/A|(Dependency)\n26073581|PENDING|1028060|2026-11-03T14:14:26|N/A|(Priority)\n26073582|PENDING|1479193|2026-11-03T14:14:27|N/A|(Dependency)\n26073584|PENDING|1025612|2026-11-03T14:14:28|N/A|(Priority)\n26073586|PENDING|1025954|2026-11-03T14:14:28|N/A|(Priority)\n26073587|PENDING|1028060|2026-11-03T14:14:29|N/A|(Priority)\n26073588|PENDING|1479193|2026-11-03T14:14:30|N/A|(Dependency)\n26073591|PENDING|1025612|2026-11-03T14:14:30|N/A|(Priority)\n26073592|PENDING|1025612|2026-11-03T14:14:30|N/A|(Priority)\n26073594|PENDING|1025612|2026-11-03T14:14:31|N/A|(Priority)\n26073596|PENDING|1479193|2026-11-03T14:14:31|N/A|(Dependency)\n26073597|PENDING|1025612|2026-11-03T14:14:32|N/A|(Priority)\n26073598|PENDING|1025726|2026-11-03T14:14:32|N/A|(Priority)\n26073599|PENDING|1025954|2026-11-03T14:14:32|N/A|(Priority)\n26073600|PENDING|1026767|2026-11-03T14:14:32|N/A|(Priority)\n26073602|PENDING|1028060|2026-11-03T14:14:33|N/A|(Priority)\n26073603|PENDING|1479193|2026-11-03T14:14:33|N/A|(Dependency)\n26073604|PENDING|1025612|2026-11-03T14:14:33|N/A|(Priority)\n26073605|PENDING|1025726|2026-11-03T14:14:33|N/A|(Priority)\n26073607|PENDING|1025954|2026-11-03T14:14:34|N/A|(Priority)\n26073608|PENDING|1026767|2026-11-03T14:14:34|N/A|(Priority)\n26073609|PENDING|1028060|2026-11-03T14:14:34|N/A|(Priority)\n26073611|PENDING|1479193|2026-11-03T14:14:34|N/A|(Dependency)\n26073612|PENDING|1025612|2026-11-03T14:14:36|N/A|(Priority)\n26073614|PENDING|1025726|2026-11-03T14:14:36|N/A|(Priority)\n26073615|PENDING|1025954|2026-11-03T14:14:36|N/A|(Priority)\n26073616|PENDING|1026767|2026-11-03T14:14:37|N/A|(Priority)\n26073618|PENDING|1028060|2026-11-03T14:14:37|N/A|(Priority)\n26073619|PENDING|1479193|2026-11-03T14:14:37|N/A|(Dependency)\n26073620|PENDING|1025612|2026-11-03T14:14:38|N/A|(Priority)\n26073621|PENDING|1025726|2026-11-03T14:14:38|N/A|(Priority)\n26073623|PENDING|1025954|2026-11-03T14:14:38|N/A|(Priority)\n26073624|PENDING|1026767|2026-11-03T14:14:39|N/A|(Priority)\n26073625|PENDING|1028060|2026-11-03T14:14:39|N/A|(Priority)\n26073627|PENDING|1479193|2026-11-03T14:14:39|N/A|(Dependency)\n26073629|PENDING|1028060|2026-11-03T14:14:40|N/A|(Priority)\n26073630|PENDING|1028060|2026-11-03T14:14:41|N/A|(Priority)\n26073631|PENDING|1028060|2026-11-03T14:14:41|N/A|(Priority)\n26073633|PENDING|1028060|2026-11-03T14:14:42|N/A|(Priority)\n26073635|PENDING|1479193|2026-11-03T14:14:42|N/A|(Dependency)\n26073636|PENDING|1025612|2026-11-03T14:14:42|N/A|(Priority)\n26073637|PENDING|1025954|2026-11-03T14:14:42|N/A|(Priority)\n26073638|PENDING|1028060|2026-11-03T14:14:43|N/A|(Priority)\n26073640|PENDING|1479193|2026-11-03T14:14:43|N/A|(Dependency)\n26073642|PENDING|1025612|2026-11-03T14:14:44|N/A|(Priority)\n26073643|PENDING|1025612|2026-11-03T14:14:44|N/A|(Priority)\n26073644|PENDING|1025612|2026-11-03T14:14:44|N/A|(Priority)\n26073645|PENDING|1479193|2026-11-03T14:14:45|N/A|(Dependency)\n26073647|PENDING|1025612|2026-11-03T14:14:45|N/A|(Priority)\n26073649|PENDING|1025726|2026-11-03T14:14:46|N/A|(Priority)\n26073650|PENDING|1025954|2026-11-03T14:14:46|N/A|(Priority)\n26073651|PENDING|1026767|2026-11-03T14:14:47|N/A|(Priority)\n26073652|PENDING|1028060|2026-11-03T14:14:47|N/A|(Priority)\n26073654|PENDING|1479193|2026-11-03T14:14:47|N/A|(Dependency)\n26073655|PENDING|1025612|2026-11-03T14:14:48|N/A|(Priority)\n26073656|PENDING|1025726|2026-11-03T14:14:48|N/A|(Priority)\n26073658|PENDING|1025954|2026-11-03T14:14:48|N/A|(Priority)\n26073659|PENDING|1026767|2026-11-03T14:14:48|N/A|(Priority)\n26073661|PENDING|1028060|2026-11-03T14:14:49|N/A|(Priority)\n26073662|PENDING|1479193|2026-11-03T14:14:49|N/A|(None)\n26073663|PENDING|1025612|2026-11-03T14:14:49|N/A|(None)\n26073664|PENDING|1025726|2026-11-03T14:14:50|N/A|(None)\n26073666|PENDING|1025954|2026-11-03T14:14:50|N/A|(None)\n26073667|PENDING|1026767|2026-11-03T14:14:51|N/A|(None)\n26073668|PENDING|1028060|2026-11-03T14:14:51|N/A|(None)\n26073669|PENDING|1479193|2026-11-03T14:14:51|N/A|(None)\n26073670|PENDING|1025612|2026-11-03T14:14:52|N/A|(None)\n26073672|PENDING|1025726|2026-11-03T14:14:52|N/A|(None)\n26073673|PENDING|1025954|2026-11-03T14:14:52|N/A|(None)\n26073674|PENDING|1026767|2026-11-03T14:14:52|N/A|(None)\n26073676|PENDING|1028060|2026-11-03T14:14:53|N/A|(None)\n26073677|PENDING|1479193|2026-11-03T14:14:53|N/A|(None)\n26073678|PENDING|1028060|2026-11-03T14:14:53|N/A|(None)\n26073679|PENDING|1028060|2026-11-03T14:14:53|N/A|(None)\n26073680|PENDING|1028060|2026-11-03T14:14:53|N/A|(None)\n26073681|PENDING|1028060|2026-11-03T14:14:54|N/A|(None)\n26073682|PENDING|1479193|2026-11-03T14:14:54|N/A|(None)\n26073685|PENDING|1025612|2026-11-03T14:14:55|N/A|(None)\n26073686|PENDING|1025954|2026-11-03T14:14:55|N/A|(None)\n26073687|PENDING|1028060|2026-11-03T14:14:55|N/A|(None)\n26073688|PENDING|1479193|2026-11-03T14:14:55|N/A|(None)\n",
+    "after_priority": "          JOBID PARTITION     USER  ACCOUNT   PRIORITY       SITE        AGE      ASSOC  FAIRSHARE    JOBSIZE  PARTITION    QOSNAME        QOS        NICE                 TRES\n       26073497 gpubase_b  anditse def-fpou    1025612          0          0          0    1023332          0       2143     normal          0           0 cpu=22,mem=25,gres/g\n       26073497 gpubackfi  anditse def-fpou    1025617          0          0          0    1023332          0       2143     normal          0           0 cpu=25,mem=24,gres/g\n       26073506 gpubase_b  anditse def-fpou    1028060          0          0          0    1023332          0       2143     normal          0           0 cpu=354,mem=766,gres\n       26073506 gpubackfi  anditse def-fpou    1028132          0          0          0    1023332          0       2143     normal          0           0 cpu=393,mem=765,gres\n",
+    "after_sample_job": "JobId=26073497 JobName=bench_gpu_resolution\n   UserId=anditse(3165591) GroupId=anditse(3165591) MCS_label=N/A\n   Priority=1025612 Nice=0 Account=def-fpoulin_gpu QOS=normal\n   JobState=PENDING Reason=Priority Dependency=(null)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=00:30:00 TimeMin=N/A\n   SubmitTime=2026-11-03T14:13:52 EligibleTime=2026-11-04T17:58:08\n   AccrueTime=2026-11-04T17:58:08\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-11-04T17:58:14 Scheduler=Main\n   Partition=gpubase_bygpu_b1,gpubackfill AllocNode:Sid=l3:2750828\n   ReqNodeList=(null) ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=8,mem=128G,node=1,billing=12200,gres/gpu=1,gres/gpu:h100=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=1:0:*:* CoreSpec=*\n   MinCPUsNode=8 MinMemoryNode=128G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/baseline/gpu_resolution/default/allocation.sh\n   SubmitLine=sbatch --parsable --job-name=bench_gpu_resolution --nodes=1 --ntasks=1 --ntasks-per-node=1 --cpus-per-task=8 --output=/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/baseline/gpu_resolution/default/allocation.out --account=def-fpoulin --time=00:30:00 --gpus-per-task=h100:1 --mem=128G /home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/baseline/gpu_resolution/default/allocation.sh\n   WorkDir=/home/anditse/Oceananigans.jl\n   StdErr=\n   StdIn=/dev/null\n   StdOut=/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/baseline/gpu_resolution/default/allocation.out\n   TresBind=gres/gpu:per_task:1\n   TresPerTask=cpu=8,gres/gpu:h100:1\n\n",
+    "restored_at": "2026-11-04T22:58:17.183196+00:00",
+    "queue_age_reset": true,
+    "queue_age_restored": false,
+    "queue_age_note": "Hold/release reset the accrued-age factor. Original job IDs and submission times remain. EligibleTime accepts a start-time constraint, not backdating elapsed eligible age; a past-date attempt on 26073497 left the factor at zero. The user was informed.",
+    "eligibility_attempt": {
+      "args": [
+        "scontrol",
+        "update",
+        "JobId=26073497",
+        "EligibleTime=2026-11-03T14:13:52"
+      ],
+      "output": "",
+      "after": "JobId=26073497 JobName=bench_gpu_resolution\n   UserId=anditse(3165591) GroupId=anditse(3165591) MCS_label=N/A\n   Priority=1025612 Nice=0 Account=def-fpoulin_gpu QOS=normal\n   JobState=PENDING Reason=Priority Dependency=(null)\n   Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:00 TimeLimit=00:30:00 TimeMin=N/A\n   SubmitTime=2026-11-03T14:13:52 EligibleTime=2026-11-04T17:58:56\n   AccrueTime=2026-11-04T17:58:56\n   StartTime=Unknown EndTime=Unknown Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-11-04T17:59:59 Scheduler=Main\n   Partition=gpubase_bygpu_b1,gpubackfill AllocNode:Sid=l3:2750828\n   ReqNodeList=(null) ExcNodeList=(null)\n   NodeList=\n   NumNodes=1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=8,mem=128G,node=1,billing=12200,gres/gpu=1,gres/gpu:h100=1\n   AllocTRES=(null)\n   Socks/Node=* NtasksPerN:B:S:C=1:0:*:* CoreSpec=*\n   MinCPUsNode=8 MinMemoryNode=128G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null)\n   Command=/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/baseline/gpu_resolution/default/allocation.sh\n   SubmitLine=sbatch --parsable --job-name=bench_gpu_resolution --nodes=1 --ntasks=1 --ntasks-per-node=1 --cpus-per-task=8 --output=/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/baseline/gpu_resolution/default/allocation.out --account=def-fpoulin --time=00:30:00 --gpus-per-task=h100:1 --mem=128G /home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/baseline/gpu_resolution/default/allocation.sh\n   WorkDir=/home/anditse/Oceananigans.jl\n   StdErr=\n   StdIn=/dev/null\n   StdOut=/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-full-2026-11-03-resubmission/hydrostatic_free_surface_models/nibi/baseline/gpu_resolution/default/allocation.out\n   TresBind=gres/gpu:per_task:1\n   TresPerTask=cpu=8,gres/gpu:h100:1\n\n"
+    }
+  },
+  "queue_diagnosis": {
+    "observed_at": "2026-11-04T22:54:02.658506+00:00",
+    "commands": [
+      {
+        "args": [
+          "scontrol",
+          "show",
+          "nodes",
+          "-o"
+        ],
+        "returncode": 0,
+        "output": "H100 node records are parsed separately."
+      },
+      {
+        "args": [
+          "scontrol",
+          "show",
+          "config"
+        ],
+        "returncode": 0,
+        "output": "PriorityParameters      = (null)\nPrioritySiteFactorParameters = (null)\nPrioritySiteFactorPlugin = (null)\nPriorityDecayHalfLife   = 7-00:00:00\nPriorityCalcPeriod      = 00:05:00\nPriorityFavorSmall      = no\nPriorityFlags           = MAX_TRES\nPriorityMaxAge          = 7-00:00:00\nPriorityType            = priority/multifactor\nPriorityUsageResetPeriod = NONE\nPriorityWeightAge       = 2500\nPriorityWeightAssoc     = 0\nPriorityWeightFairShare = 5000000\nPriorityWeightJobSize   = 0\nPriorityWeightPartition = 2500\nPriorityWeightQOS       = 5000000\nPriorityWeightTRES      = CPU=15000,Mem=15000,GRES/gpu=15000,gres/gpu:h100=15000,GRES/gpu:nvidia_h100_80gb_hbm3_1g.10gb=15000,GRES/gpu:nvidia_h100_80gb_hbm3_2g.20gb=15000,GRES/gpu:nvidia_h100_80gb_hbm3_3g.40gb=15000,GRES/gpu:nvidia_h100_80gb_hbm3_4g.40gb=15000\nSchedulerParameters     = max_switch_wait=604800,bf_resolution=600,bf_max_job_user=10,bf_max_job_test=20000,bf_interval=180,bf_continue,defer,default_queue_depth=20000,max_rpc_cnt=200,sched_min_interval=2000000\nSchedulerTimeSlice      = 30 sec\nSchedulerType           = sched/backfill\nSelectType              = select/cons_tres\nSelectTypeParameters    = CR_CORE_MEMORY"
+      },
+      {
+        "args": [
+          "scontrol",
+          "show",
+          "reservation"
+        ],
+        "returncode": 0,
+        "output": "No reservations in the system\n"
+      },
+      {
+        "args": [
+          "sshare",
+          "-A",
+          "def-fpoulin_gpu",
+          "-u",
+          "anditse",
+          "-l"
+        ],
+        "returncode": 0,
+        "output": "Account                    User  RawShares  NormShares    RawUsage   NormUsage  EffectvUsage  FairShare    LevelFS                    GrpTRESMins                    TRESRunMins \n-------------------- ---------- ---------- ----------- ----------- ----------- ------------- ---------- ---------- ------------------------------ ------------------------------ \ndef-fpoulin_gpu                       2405    0.000011  1399233864    0.000011      0.000011              0.946958                                cpu=0,mem=0,energy=0,node=0,b+ \n def-fpoulin_gpu        anditse          1    0.333333    69665767    0.000001      0.049789   0.204524   6.694985                                cpu=0,mem=0,energy=0,node=0,b+ \n"
+      }
+    ],
+    "h100_nodes": [
+      {
+        "NodeName": "g1",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "60",
+        "AllocMem": "434540",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=60,mem=434540M,gres/gpu=7,gres/gpu:h100=7"
+      },
+      {
+        "NodeName": "g2",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "52",
+        "AllocMem": "761472",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=52,mem=761472M,gres/gpu=8,gres/gpu:h100=8"
+      },
+      {
+        "NodeName": "g3",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "32",
+        "AllocMem": "518144",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=32,mem=506G,gres/gpu=7,gres/gpu:h100=7"
+      },
+      {
+        "NodeName": "g4",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "68",
+        "AllocMem": "593536",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=68,mem=593536M,gres/gpu=6,gres/gpu:h100=6"
+      },
+      {
+        "NodeName": "g5",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "72",
+        "AllocMem": "506752",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=72,mem=506752M,gres/gpu=8,gres/gpu:h100=8"
+      },
+      {
+        "NodeName": "g6",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "52",
+        "AllocMem": "537984",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=52,mem=537984M,gres/gpu=6,gres/gpu:h100=6"
+      },
+      {
+        "NodeName": "g7",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "108",
+        "AllocMem": "1351680",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=108,mem=1320G,gres/gpu=8,gres/gpu:h100=8"
+      },
+      {
+        "NodeName": "g8",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "84",
+        "AllocMem": "1274880",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=84,mem=1245G,gres/gpu=8,gres/gpu:h100=8"
+      },
+      {
+        "NodeName": "g9",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "44",
+        "AllocMem": "381536",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=44,mem=381536M,gres/gpu=6,gres/gpu:h100=6"
+      },
+      {
+        "NodeName": "g10",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "77",
+        "AllocMem": "556672",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=77,mem=556672M,gres/gpu=8,gres/gpu:h100=8"
+      },
+      {
+        "NodeName": "g11",
+        "State": "DOWN+DRAIN",
+        "CPUAlloc": "0",
+        "AllocMem": "0",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": ""
+      },
+      {
+        "NodeName": "g12",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "48",
+        "AllocMem": "695552",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=48,mem=695552M,gres/gpu=8,gres/gpu:h100=8"
+      },
+      {
+        "NodeName": "g13",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "76",
+        "AllocMem": "736896",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=76,mem=736896M,gres/gpu=8,gres/gpu:h100=8"
+      },
+      {
+        "NodeName": "g14",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "32",
+        "AllocMem": "393216",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=32,mem=384G,gres/gpu=8,gres/gpu:h100=8"
+      },
+      {
+        "NodeName": "g15",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "52",
+        "AllocMem": "732416",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=52,mem=732416M,gres/gpu=8,gres/gpu:h100=8"
+      },
+      {
+        "NodeName": "g16",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "52",
+        "AllocMem": "376064",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=52,mem=376064M,gres/gpu=8,gres/gpu:h100=8"
+      },
+      {
+        "NodeName": "g17",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "25",
+        "AllocMem": "148688",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=25,mem=148688M,gres/gpu=8,gres/gpu:h100=8"
+      },
+      {
+        "NodeName": "g18",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "20",
+        "AllocMem": "212992",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=20,mem=208G,gres/gpu=7,gres/gpu:h100=7"
+      },
+      {
+        "NodeName": "g19",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "37",
+        "AllocMem": "376832",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=37,mem=368G,gres/gpu=7,gres/gpu:h100=7"
+      },
+      {
+        "NodeName": "g20",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "36",
+        "AllocMem": "311296",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=36,mem=304G,gres/gpu=8,gres/gpu:h100=8"
+      },
+      {
+        "NodeName": "g21",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "76",
+        "AllocMem": "367872",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=76,mem=367872M,gres/gpu=8,gres/gpu:h100=8"
+      },
+      {
+        "NodeName": "g22",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "64",
+        "AllocMem": "921216",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=64,mem=921216M,gres/gpu=8,gres/gpu:h100=8"
+      },
+      {
+        "NodeName": "g23",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "72",
+        "AllocMem": "196608",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=72,mem=192G,gres/gpu=6,gres/gpu:h100=6"
+      },
+      {
+        "NodeName": "g24",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "52",
+        "AllocMem": "466944",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=52,mem=456G,gres/gpu=8,gres/gpu:h100=8"
+      },
+      {
+        "NodeName": "g25",
+        "State": "MIXED",
+        "CPUAlloc": "56",
+        "AllocMem": "393216",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=56,mem=384G,gres/gpu=8,gres/gpu:h100=8"
+      },
+      {
+        "NodeName": "g26",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "76",
+        "AllocMem": "342912",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=76,mem=342912M,gres/gpu=8,gres/gpu:h100=8"
+      },
+      {
+        "NodeName": "g27",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "96",
+        "AllocMem": "1286144",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=96,mem=1256G,gres/gpu=8,gres/gpu:h100=8"
+      },
+      {
+        "NodeName": "g28",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "37",
+        "AllocMem": "806912",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=37,mem=788G,gres/gpu=8,gres/gpu:h100=8"
+      },
+      {
+        "NodeName": "g29",
+        "State": "MIXED+PLANNED",
+        "CPUAlloc": "45",
+        "AllocMem": "516096",
+        "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+        "AllocTRES": "cpu=45,mem=504G,gres/gpu=8,gres/gpu:h100=8"
+      }
+    ]
+  },
+  "evidence_files": [
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/python_tests.out",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/python_tests.out",
+      "bytes": 17652,
+      "sha256": "60dd79ad2e7ed6c3abab565f97ce6829fa0af5d89a87103c7059a2725c0eecf0"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/python_tests_with_modules.out",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/python_tests_with_modules.out",
+      "bytes": 4469,
+      "sha256": "5d3de3ba711852a20683abf9437943d0721fb0fa2d2d48f8d2a833406d108930"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/weak_weno_final_tests.out",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/weak_weno_final_tests.out",
+      "bytes": 102,
+      "sha256": "9d07a9f93d37124ca3556008bf46babdb3c79ee927e0adbe1ed80d2cf08bfe83"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/preflight_plan.out",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/preflight_plan.out",
+      "bytes": 213,
+      "sha256": "9ce33775e3c2b578901be5ba232b4ac1416bad56e41daa83e6eaf8fc69b19823"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/preflight_submission.out",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/preflight_submission.out",
+      "bytes": 299,
+      "sha256": "dced180febb024808fd313dc77375080717da35ddb9374039e0908f9ae6e44a5"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/production_plan.out",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/production_plan.out",
+      "bytes": 163,
+      "sha256": "b6c12bf0c633a644fad534ec1644f2e903f7233111d226b278ef7426562b8c08"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/production_submission.out",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/production_submission.out",
+      "bytes": 993,
+      "sha256": "ed6ebf42e5f50faf859cf6b1af14cabb6e04e83d949c337bbd64fc59aa7d2906"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/requested_plan.json",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/requested_plan.json",
+      "bytes": 2308,
+      "sha256": "d5b11b5641993fa9f77fc04b1fda2e7d8ed6676ed748c9160f8ca5061cd6414c"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/slurm_test_only.json",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/slurm_test_only.json",
+      "bytes": 2126,
+      "sha256": "ec6f0507fd9e38187847f83d6f0b4e4b9a76050f12c6b5957129abed174b47ab"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/queue_diagnosis.json",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/queue_diagnosis.json",
+      "bytes": 10350,
+      "sha256": "48ec07f9221e028c44d4723161c3b3be849229d5072de3ddff3371326a06f822"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/older_study_maintenance.json",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/older_study_maintenance.json",
+      "bytes": 40266,
+      "sha256": "d9d01cea5f48dbddd93be8be28db1d0e3e6c7fef12723a288a8ca0509ee2c324"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/preflight_config.json",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/preflight_config.json",
+      "bytes": 1090,
+      "sha256": "4cdad11b7ad8124dbe0e511576792948ee063e9865281e93fc02e919f58cf359"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/preflight_series.json",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/preflight_series.json",
+      "bytes": 1001,
+      "sha256": "4fd7bbe5cf84f1d4bb437caddc57ddbd9bc333aaade93cfed24bc09980768608"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/production_config.json",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/production_config.json",
+      "bytes": 1136,
+      "sha256": "930da9e13ea8bff842f25847b7831c20265a79fdb897133ba028dd5a6b86d5c3"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/restore_eligibility_attempt.out",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/restore_eligibility_attempt.out",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/preflight/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/2_ranks/submission.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/preflight/gpu_weak_scaling_weno1/2_ranks/submission.txt",
+      "bytes": 756,
+      "sha256": "21d719bd81d706f16e55222846d9bf8191f9d047a22c1987e4645bd3ecdfda71"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/preflight/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/run_metadata/finalizer_submission.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/preflight/gpu_weak_scaling_weno1/finalizer_submission.txt",
+      "bytes": 734,
+      "sha256": "cfdbe9d78aad968a370572489a3d36080cd5d22749280b7611554111e7d1535c"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/preflight/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/2_ranks/submission.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/preflight/gpu_weak_scaling_weno9/2_ranks/submission.txt",
+      "bytes": 756,
+      "sha256": "666671221969900c910c8fabf89bc514ef38c1f6fe727b35a52d288e9b7c2a2e"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/preflight/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/run_metadata/finalizer_submission.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/preflight/gpu_weak_scaling_weno9/finalizer_submission.txt",
+      "bytes": 734,
+      "sha256": "ad4eb8db61abc96d1837ffdd492231107e2043150187e8f70e9985ea20def72e"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/1_ranks/submission.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/study/gpu_weak_scaling_weno1/1_ranks/submission.txt",
+      "bytes": 813,
+      "sha256": "f09d167fd0dd3df1fd80a5308f2e91617bb185b224b1e80d5a162aab30eb96e3"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/2_ranks/submission.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/study/gpu_weak_scaling_weno1/2_ranks/submission.txt",
+      "bytes": 813,
+      "sha256": "bdef5646c26a8ad5f300acd489b7e45d8a8c531d95c1ab8490c9ddb60d244228"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/4_ranks/submission.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/study/gpu_weak_scaling_weno1/4_ranks/submission.txt",
+      "bytes": 813,
+      "sha256": "cf3bdb340007d8e14178f0fda017ac9a6459bb426145616edb189f5b39400451"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/8_ranks/submission.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/study/gpu_weak_scaling_weno1/8_ranks/submission.txt",
+      "bytes": 630,
+      "sha256": "dd9efcd375ec4659fd740cf6c1fe4eda6099f4c0d322c766d1b404e08ace7c36"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/16_ranks/submission.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/study/gpu_weak_scaling_weno1/16_ranks/submission.txt",
+      "bytes": 633,
+      "sha256": "7c25581d1d4b77b3bfe0155bbad56a5da8e492cd818141e825b0e0b44117c36a"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/32_ranks/submission.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/study/gpu_weak_scaling_weno1/32_ranks/submission.txt",
+      "bytes": 633,
+      "sha256": "efdda76c005da99a94d70e60e3f5557989220a060970d21868f6cd83df68d82c"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/run_metadata/finalizer_submission.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/study/gpu_weak_scaling_weno1/finalizer_submission.txt",
+      "bytes": 771,
+      "sha256": "52e26623c14fa9b1db024cba005ecb9b152f6361109a6ab67320e427cf6b83bf"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/1_ranks/submission.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/study/gpu_weak_scaling_weno9/1_ranks/submission.txt",
+      "bytes": 813,
+      "sha256": "3c9ba7d2be56defb802f5c4b534c03803201fb37eef3d69cd8398c9a10a086b3"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/2_ranks/submission.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/study/gpu_weak_scaling_weno9/2_ranks/submission.txt",
+      "bytes": 813,
+      "sha256": "86c024d6b7c08f498a293c41f493fc90d0de39bf8ae4014a7b31d5598ba9f157"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/4_ranks/submission.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/study/gpu_weak_scaling_weno9/4_ranks/submission.txt",
+      "bytes": 813,
+      "sha256": "0e9d7932d26668f5ea08161ff352a22f7d42ee801ee86f23c16347190e0fa48e"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/8_ranks/submission.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/study/gpu_weak_scaling_weno9/8_ranks/submission.txt",
+      "bytes": 630,
+      "sha256": "8e3b842bbb91caab3ab899566f3218f305a72102278eba30e2a76582c7a55774"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/16_ranks/submission.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/study/gpu_weak_scaling_weno9/16_ranks/submission.txt",
+      "bytes": 633,
+      "sha256": "2ef4f98ba78317b2ddab0be90503c6dcd6329072710fe221a62cdab776135029"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/32_ranks/submission.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/study/gpu_weak_scaling_weno9/32_ranks/submission.txt",
+      "bytes": 633,
+      "sha256": "8a389bfaedfd52d7cb17671334d90760bff331434886bbae720dd6bc93898a2f"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno9/run_metadata/finalizer_submission.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/study/gpu_weak_scaling_weno9/finalizer_submission.txt",
+      "bytes": 771,
+      "sha256": "ea4d3f3afcc2c8781a00489de983f954bd0ad19c95ee99080e9f38bf1a7a4036"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/new_jobs_queue.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/new_jobs_queue.txt",
+      "bytes": 940,
+      "sha256": "6ed0419d0c8d624d426f27be8955d5a53bae4dde1faedd470c90d081196daf96"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/new_jobs_accounting.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/new_jobs_accounting.txt",
+      "bytes": 2326,
+      "sha256": "7d12c3150888d7b0ebf558dc0b81f6fa5e5db32aec586840ea343f94f3066394"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/run_metadata/Project.toml",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/environment/Project.toml",
+      "bytes": 1192,
+      "sha256": "f67ec7f2caab362ec801b61ce0614a84021bf57c2043d720301bac7f0728f412"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/run_metadata/Manifest.toml",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/environment/Manifest.toml",
+      "bytes": 59323,
+      "sha256": "6c8e8862c6e37f68fb59058a16125f98e8aff3883f11a0de861ceb91b1befa6a"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/run_metadata/LocalPreferences.toml",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/environment/LocalPreferences.toml",
+      "bytes": 364,
+      "sha256": "6e8862deac354f717e7049819b2b074b37c1955f92f0ef9fb1fc5f459eb64463"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/run_metadata/revision.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/environment/revision.txt",
+      "bytes": 41,
+      "sha256": "49c32ead2535b7c34e705504d94b6ed7c5913a5f23c12cd0b940d2932cdeb16c"
+    },
+    {
+      "source": "/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/run_metadata/working_tree.txt",
+      "path": "/home/anditse/Oceananigans.jl/benchmarking/results/hydrostatic_free_surface_models/nibi/run_records/nibi_weno_weak_2026-11-04_submission/environment/working_tree.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

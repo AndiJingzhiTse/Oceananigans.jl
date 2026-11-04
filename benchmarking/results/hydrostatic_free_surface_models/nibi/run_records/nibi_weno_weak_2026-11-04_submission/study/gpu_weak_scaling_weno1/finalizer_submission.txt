@@ -1,0 +1,3 @@
+sbatch --parsable --nodes=1 --ntasks=1 --cpus-per-task=1 --mem=4G --time=00:30:00 --job-name=benchmark_finalize --dependency=afterany:26184436:26184438:26184439:26184440:26184441:26184442 --output=/home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/run_metadata/finalize.out --account=def-fpoulin /home/anditse/Oceananigans.jl/.runtime/benchmark_studies/nibi-weno-weak-2026-11-04/study/hydrostatic_free_surface_models/nibi/baseline/gpu_weak_scaling_weno1/run_metadata/finalize.sh
+sbatch: NOTE: Your memory request of 4096.0M was likely submitted as 4.0G. Please note that Slurm interprets memory requests denominated in G as multiples of 1024M, not 1000M.
+26184443

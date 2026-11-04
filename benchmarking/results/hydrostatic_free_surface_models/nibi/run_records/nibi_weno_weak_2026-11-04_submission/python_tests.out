@@ -1,0 +1,217 @@
+.E................E[master (root-commit) 87e5856] Record validated benchmark suite results and job outcomes
+ 1 file changed, 1 insertion(+)
+ create mode 100644 first/suite.json
+
+[master 8a53d93] Record validated benchmark suite results and job outcomes
+ 1 file changed, 1 insertion(+)
+ create mode 100644 second/suite.json
+
+.....F.....E...........EE....E....EE.......[main 1ec2351] Record rondeau hydrostatic_free_surface_models baseline and Dagger outcomes
+ 1 file changed, 1 insertion(+)
+ create mode 100644 results/hydrostatic_free_surface_models/rondeau/baseline/gpu_resolution/default/results.json
+...rondeau (local): HydrostaticFreeSurfaceModel / baseline: 16 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmp50bkoetm/hydrostatic_free_surface_models/rondeau/baseline
+rondeau (local): HydrostaticFreeSurfaceModel / dagger: 16 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmp50bkoetm/hydrostatic_free_surface_models/rondeau/dagger
+...rondeau (local): NonhydrostaticModel / baseline: 16 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmp2jh55ndj/results/baseline
+rondeau (local): NonhydrostaticModel / dagger: 16 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmp2jh55ndj/results/dagger
+...E......testbox (local): HydrostaticFreeSurfaceModel / dagger: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmplb1m70mo/results/hydrostatic_free_surface_models/testbox/dagger
+.testbox (local): HydrostaticFreeSurfaceModel / baseline: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpg85lklb4/results/hydrostatic_free_surface_models/testbox/baseline
+testbox (local): HydrostaticFreeSurfaceModel / dagger: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpg85lklb4/results/hydrostatic_free_surface_models/testbox/dagger
+Etestbox (local): HydrostaticFreeSurfaceModel / dagger: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmp9hk05j0b/results/hydrostatic_free_surface_models/testbox/dagger
+testbox (local): NonhydrostaticModel / dagger: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmp9hk05j0b/results/non_hydrostatic_models/testbox/dagger
+.testbox (local): HydrostaticFreeSurfaceModel / baseline: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmp9j8ha2pg/results/hydrostatic_free_surface_models/testbox/baseline
+testbox (local): HydrostaticFreeSurfaceModel / dagger: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmp9j8ha2pg/results/hydrostatic_free_surface_models/testbox/dagger
+Etestbox (local): HydrostaticFreeSurfaceModel / baseline: 3 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmp8rjas2rx/results/hydrostatic_free_surface_models/testbox/baseline
+testbox (local): HydrostaticFreeSurfaceModel / baseline: 3 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmp8rjas2rx/results/hydrostatic_free_surface_models/testbox/baseline
+...testbox (slurm): HydrostaticFreeSurfaceModel / baseline: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpq8y0wpwj/results/hydrostatic_free_surface_models/testbox/baseline
+testbox (slurm): HydrostaticFreeSurfaceModel / dagger: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpq8y0wpwj/results/hydrostatic_free_surface_models/testbox/dagger
+gpu_resolution: SUBMITTED 1001
+gpu_resolution: SUBMITTED 1002
+gpu_resolution: SUBMITTED 1004
+gpu_resolution: SUBMITTED 1005
+testbox (slurm): HydrostaticFreeSurfaceModel / baseline: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpq8y0wpwj/results/hydrostatic_free_surface_models/testbox/baseline
+testbox (slurm): HydrostaticFreeSurfaceModel / dagger: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpq8y0wpwj/results/hydrostatic_free_surface_models/testbox/dagger
+testbox (slurm): HydrostaticFreeSurfaceModel / baseline: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpq8y0wpwj/results/hydrostatic_free_surface_models/testbox/baseline
+testbox (slurm): HydrostaticFreeSurfaceModel / dagger: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpq8y0wpwj/results/hydrostatic_free_surface_models/testbox/dagger
+E.
+======================================================================
+ERROR: test_ensemble_speedup_uses_makespan_and_requires_both_validated (test_ensemble.EnsembleTests.test_ensemble_speedup_uses_makespan_and_requires_both_validated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/anditse/Oceananigans.jl/benchmarking/test/test_ensemble.py", line 105, in test_ensemble_speedup_uses_makespan_and_requires_both_validated
+    write_comparison(root,root/'comparison',selected=('gpu_ensemble',))
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/variants.py", line 116, in write_comparison
+    lines += comparison_lines(selected, output, plotting)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/ensemble.py", line 190, in comparison_lines
+    import matplotlib
+ModuleNotFoundError: No module named 'matplotlib'
+
+======================================================================
+ERROR: test_combined_efficiency_plot_uses_distinct_scaling_definitions (test_suite.SuiteTests.test_combined_efficiency_plot_uses_distinct_scaling_definitions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/anditse/Oceananigans.jl/benchmarking/test/test_suite.py", line 481, in test_combined_efficiency_plot_uses_distinct_scaling_definitions
+    import matplotlib.pyplot as plt
+ModuleNotFoundError: No module named 'matplotlib'
+
+======================================================================
+ERROR: test_kernel_profiles_at_the_same_rank_count_have_distinct_bars (test_suite.SuiteTests.test_kernel_profiles_at_the_same_rank_count_have_distinct_bars)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/anditse/Oceananigans.jl/benchmarking/test/test_suite.py", line 132, in test_kernel_profiles_at_the_same_rank_count_have_distinct_bars
+    import matplotlib.pyplot as plt
+ModuleNotFoundError: No module named 'matplotlib'
+
+======================================================================
+ERROR: test_partition_efficiency_uses_measured_single_gpu (test_suite.SuiteTests.test_partition_efficiency_uses_measured_single_gpu)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/anditse/Oceananigans.jl/benchmarking/test/test_suite.py", line 391, in test_partition_efficiency_uses_measured_single_gpu
+    import matplotlib.pyplot as plt
+ModuleNotFoundError: No module named 'matplotlib'
+
+======================================================================
+ERROR: test_plots_timing_efficiency_and_profile_kernel_shares (test_suite.SuiteTests.test_plots_timing_efficiency_and_profile_kernel_shares)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/anditse/Oceananigans.jl/benchmarking/test/test_suite.py", line 596, in test_plots_timing_efficiency_and_profile_kernel_shares
+    report.write_report(Path(tmp),cases,plotting=True)
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/report.py", line 347, in write_report
+    plot_series(folder, series, plotted_rows)
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/report.py", line 510, in plot_series
+    import matplotlib
+ModuleNotFoundError: No module named 'matplotlib'
+
+======================================================================
+ERROR: test_publication_keeps_valid_measurements_after_failed_or_older_reruns (test_suite.SuiteTests.test_publication_keeps_valid_measurements_after_failed_or_older_reruns)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/anditse/Oceananigans.jl/benchmarking/test/test_suite.py", line 98, in test_publication_keeps_valid_measurements_after_failed_or_older_reruns
+    self.assertEqual(catalog.publish_series(source, target), 1)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/catalog.py", line 136, in publish_series
+    return _publish_accepted(source, destination, data, accepted)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/catalog.py", line 178, in _publish_accepted
+    write_series_report(destination, data['cases'])
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/catalog.py", line 43, in write_series_report
+    plot_series(folder, plot_name, rows)
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/report.py", line 510, in plot_series
+    import matplotlib
+ModuleNotFoundError: No module named 'matplotlib'
+
+======================================================================
+ERROR: test_resolution_ratio_accounts_for_volume_and_missing_grids (test_suite.SuiteTests.test_resolution_ratio_accounts_for_volume_and_missing_grids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/anditse/Oceananigans.jl/benchmarking/test/test_suite.py", line 605, in test_resolution_ratio_accounts_for_volume_and_missing_grids
+    import matplotlib.pyplot as plt
+ModuleNotFoundError: No module named 'matplotlib'
+
+======================================================================
+ERROR: test_resolution_ratio_includes_refinements_beyond_named_grids (test_suite.SuiteTests.test_resolution_ratio_includes_refinements_beyond_named_grids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/anditse/Oceananigans.jl/benchmarking/test/test_suite.py", line 625, in test_resolution_ratio_includes_refinements_beyond_named_grids
+    import matplotlib.pyplot as plt
+ModuleNotFoundError: No module named 'matplotlib'
+
+======================================================================
+ERROR: test_ratios_require_completed_matching_pairs (test_variants.VariantTests.test_ratios_require_completed_matching_pairs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/anditse/Oceananigans.jl/benchmarking/test/test_variants.py", line 159, in test_ratios_require_completed_matching_pairs
+    write_comparison(study, output, plotting=True)
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/variants.py", line 119, in write_comparison
+    import matplotlib
+ModuleNotFoundError: No module named 'matplotlib'
+
+======================================================================
+ERROR: test_comparisons_require_timing_contract_and_use_retained_baseline (test_workflow.WorkflowTests.test_comparisons_require_timing_contract_and_use_retained_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/anditse/Oceananigans.jl/benchmarking/test/test_workflow.py", line 209, in test_comparisons_require_timing_contract_and_use_retained_baseline
+    workflow.update(runner, root / 'study', manifest, studies, publish=True)
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/workflow.py", line 218, in update
+    publish_series(folder, target / folder.name)
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/catalog.py", line 136, in publish_series
+    return _publish_accepted(source, destination, data, accepted)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/catalog.py", line 178, in _publish_accepted
+    write_series_report(destination, data['cases'])
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/catalog.py", line 43, in write_series_report
+    plot_series(folder, plot_name, rows)
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/report.py", line 510, in plot_series
+    import matplotlib
+ModuleNotFoundError: No module named 'matplotlib'
+
+======================================================================
+ERROR: test_local_executes_without_slurm_and_uses_shared_validation (test_workflow.WorkflowTests.test_local_executes_without_slurm_and_uses_shared_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/anditse/Oceananigans.jl/benchmarking/test/test_workflow.py", line 98, in test_local_executes_without_slurm_and_uses_shared_validation
+    workflow.main(runner, self.args(root, config) + ['--modes', 'both', '--execute'])
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/workflow.py", line 326, in main
+    execute_local(api, root, manifest, local, args.poll_seconds)
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/workflow.py", line 286, in execute_local
+    update(api, root, manifest, studies, publish=True)
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/workflow.py", line 218, in update
+    publish_series(folder, target / folder.name)
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/catalog.py", line 136, in publish_series
+    return _publish_accepted(source, destination, data, accepted)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/catalog.py", line 178, in _publish_accepted
+    write_series_report(destination, data['cases'])
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/catalog.py", line 43, in write_series_report
+    plot_series(folder, plot_name, rows)
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/report.py", line 510, in plot_series
+    import matplotlib
+ModuleNotFoundError: No module named 'matplotlib'
+
+======================================================================
+ERROR: test_slurm_submission_resume_and_finalizer_refresh_share_workflow (test_workflow.WorkflowTests.test_slurm_submission_resume_and_finalizer_refresh_share_workflow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/anditse/Oceananigans.jl/benchmarking/test/test_workflow.py", line 140, in test_slurm_submission_resume_and_finalizer_refresh_share_workflow
+    workflow.main(runner, ['--study', str(root / 'study'), '--refresh'])
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/workflow.py", line 318, in main
+    done = update(api, root, manifest, studies, publish=args.refresh or args.resume)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/workflow.py", line 218, in update
+    publish_series(folder, target / folder.name)
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/catalog.py", line 136, in publish_series
+    return _publish_accepted(source, destination, data, accepted)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/catalog.py", line 178, in _publish_accepted
+    write_series_report(destination, data['cases'])
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/catalog.py", line 43, in write_series_report
+    plot_series(folder, plot_name, rows)
+  File "/home/anditse/Oceananigans.jl/benchmarking/src/suite/report.py", line 510, in plot_series
+    import matplotlib
+ModuleNotFoundError: No module named 'matplotlib'
+
+======================================================================
+FAIL: test_executable_snapshot_is_self_contained_for_reporting (test_suite.SuiteTests.test_executable_snapshot_is_self_contained_for_reporting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/anditse/Oceananigans.jl/benchmarking/test/test_suite.py", line 576, in test_executable_snapshot_is_self_contained_for_reporting
+    self.assertEqual(result.returncode,0,result.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "/home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpe99ensin/gpu_partition_super_fine/run_metadata/scripts/benchmark_suite.py", line 562, in <module>
+    main()
+  File "/home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpe99ensin/gpu_partition_super_fine/run_metadata/scripts/benchmark_suite.py", line 540, in main
+    finished = refresh(folder, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpe99ensin/gpu_partition_super_fine/run_metadata/scripts/benchmark_suite.py", line 374, in refresh
+    write_report(folder, cases, plotting=data['server']['matplotlib'],
+  File "/home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpe99ensin/gpu_partition_super_fine/run_metadata/src/suite/report.py", line 347, in write_report
+    plot_series(folder, series, plotted_rows)
+  File "/home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpe99ensin/gpu_partition_super_fine/run_metadata/src/suite/report.py", line 510, in plot_series
+    import matplotlib
+ModuleNotFoundError: No module named 'matplotlib'
+
+
+----------------------------------------------------------------------
+Ran 87 tests in 342.985s
+
+FAILED (failures=1, errors=12)

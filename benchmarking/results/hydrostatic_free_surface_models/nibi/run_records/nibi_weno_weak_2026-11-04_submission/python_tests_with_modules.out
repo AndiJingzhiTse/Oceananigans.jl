@@ -1,0 +1,39 @@
+...................[master (root-commit) 880dab6] Record validated benchmark suite results and job outcomes
+ 1 file changed, 1 insertion(+)
+ create mode 100644 first/suite.json
+
+[master 05988bf] Record validated benchmark suite results and job outcomes
+ 1 file changed, 1 insertion(+)
+ create mode 100644 second/suite.json
+
+...........................................[main 4cca467] Record rondeau hydrostatic_free_surface_models baseline and Dagger outcomes
+ 1 file changed, 1 insertion(+)
+ create mode 100644 results/hydrostatic_free_surface_models/rondeau/baseline/gpu_resolution/default/results.json
+...rondeau (local): HydrostaticFreeSurfaceModel / baseline: 16 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmprrwlw266/hydrostatic_free_surface_models/rondeau/baseline
+rondeau (local): HydrostaticFreeSurfaceModel / dagger: 16 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmprrwlw266/hydrostatic_free_surface_models/rondeau/dagger
+...rondeau (local): NonhydrostaticModel / baseline: 16 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpeqr0ggt5/results/baseline
+rondeau (local): NonhydrostaticModel / dagger: 16 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpeqr0ggt5/results/dagger
+..........testbox (local): HydrostaticFreeSurfaceModel / dagger: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmp5kcc2i91/results/hydrostatic_free_surface_models/testbox/dagger
+.testbox (local): HydrostaticFreeSurfaceModel / baseline: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpk7mgo1ag/results/hydrostatic_free_surface_models/testbox/baseline
+testbox (local): HydrostaticFreeSurfaceModel / dagger: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpk7mgo1ag/results/hydrostatic_free_surface_models/testbox/dagger
+.testbox (local): HydrostaticFreeSurfaceModel / dagger: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpwbn86lk3/results/hydrostatic_free_surface_models/testbox/dagger
+testbox (local): NonhydrostaticModel / dagger: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpwbn86lk3/results/non_hydrostatic_models/testbox/dagger
+.testbox (local): HydrostaticFreeSurfaceModel / baseline: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmp4ff803j4/results/hydrostatic_free_surface_models/testbox/baseline
+testbox (local): HydrostaticFreeSurfaceModel / dagger: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmp4ff803j4/results/hydrostatic_free_surface_models/testbox/dagger
+.testbox (local): HydrostaticFreeSurfaceModel / baseline: 3 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmp8wi50874/results/hydrostatic_free_surface_models/testbox/baseline
+testbox (local): HydrostaticFreeSurfaceModel / baseline: 3 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmp8wi50874/results/hydrostatic_free_surface_models/testbox/baseline
+...testbox (slurm): HydrostaticFreeSurfaceModel / baseline: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpjulg_2b7/results/hydrostatic_free_surface_models/testbox/baseline
+testbox (slurm): HydrostaticFreeSurfaceModel / dagger: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpjulg_2b7/results/hydrostatic_free_surface_models/testbox/dagger
+gpu_resolution: SUBMITTED 1001
+gpu_resolution: SUBMITTED 1002
+gpu_resolution: SUBMITTED 1004
+gpu_resolution: SUBMITTED 1005
+testbox (slurm): HydrostaticFreeSurfaceModel / baseline: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpjulg_2b7/results/hydrostatic_free_surface_models/testbox/baseline
+testbox (slurm): HydrostaticFreeSurfaceModel / dagger: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpjulg_2b7/results/hydrostatic_free_surface_models/testbox/dagger
+testbox (slurm): HydrostaticFreeSurfaceModel / baseline: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpjulg_2b7/results/hydrostatic_free_surface_models/testbox/baseline
+testbox (slurm): HydrostaticFreeSurfaceModel / dagger: 2 cases -> /home/anditse/Oceananigans.jl/.runtime/tmp/weak_weno_20261104/tmpjulg_2b7/results/hydrostatic_free_surface_models/testbox/dagger
+..
+----------------------------------------------------------------------
+Ran 87 tests in 356.694s
+
+OK

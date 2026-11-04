@@ -1,0 +1,279 @@
+{
+  "observed_at": "2026-11-04T22:54:02.658506+00:00",
+  "commands": [
+    {
+      "args": [
+        "scontrol",
+        "show",
+        "nodes",
+        "-o"
+      ],
+      "returncode": 0,
+      "output": "H100 node records are parsed separately."
+    },
+    {
+      "args": [
+        "scontrol",
+        "show",
+        "config"
+      ],
+      "returncode": 0,
+      "output": "PriorityParameters      = (null)\nPrioritySiteFactorParameters = (null)\nPrioritySiteFactorPlugin = (null)\nPriorityDecayHalfLife   = 7-00:00:00\nPriorityCalcPeriod      = 00:05:00\nPriorityFavorSmall      = no\nPriorityFlags           = MAX_TRES\nPriorityMaxAge          = 7-00:00:00\nPriorityType            = priority/multifactor\nPriorityUsageResetPeriod = NONE\nPriorityWeightAge       = 2500\nPriorityWeightAssoc     = 0\nPriorityWeightFairShare = 5000000\nPriorityWeightJobSize   = 0\nPriorityWeightPartition = 2500\nPriorityWeightQOS       = 5000000\nPriorityWeightTRES      = CPU=15000,Mem=15000,GRES/gpu=15000,gres/gpu:h100=15000,GRES/gpu:nvidia_h100_80gb_hbm3_1g.10gb=15000,GRES/gpu:nvidia_h100_80gb_hbm3_2g.20gb=15000,GRES/gpu:nvidia_h100_80gb_hbm3_3g.40gb=15000,GRES/gpu:nvidia_h100_80gb_hbm3_4g.40gb=15000\nSchedulerParameters     = max_switch_wait=604800,bf_resolution=600,bf_max_job_user=10,bf_max_job_test=20000,bf_interval=180,bf_continue,defer,default_queue_depth=20000,max_rpc_cnt=200,sched_min_interval=2000000\nSchedulerTimeSlice      = 30 sec\nSchedulerType           = sched/backfill\nSelectType              = select/cons_tres\nSelectTypeParameters    = CR_CORE_MEMORY"
+    },
+    {
+      "args": [
+        "scontrol",
+        "show",
+        "reservation"
+      ],
+      "returncode": 0,
+      "output": "No reservations in the system\n"
+    },
+    {
+      "args": [
+        "sshare",
+        "-A",
+        "def-fpoulin_gpu",
+        "-u",
+        "anditse",
+        "-l"
+      ],
+      "returncode": 0,
+      "output": "Account                    User  RawShares  NormShares    RawUsage   NormUsage  EffectvUsage  FairShare    LevelFS                    GrpTRESMins                    TRESRunMins \n-------------------- ---------- ---------- ----------- ----------- ----------- ------------- ---------- ---------- ------------------------------ ------------------------------ \ndef-fpoulin_gpu                       2405    0.000011  1399233864    0.000011      0.000011              0.946958                                cpu=0,mem=0,energy=0,node=0,b+ \n def-fpoulin_gpu        anditse          1    0.333333    69665767    0.000001      0.049789   0.204524   6.694985                                cpu=0,mem=0,energy=0,node=0,b+ \n"
+    }
+  ],
+  "h100_nodes": [
+    {
+      "NodeName": "g1",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "60",
+      "AllocMem": "434540",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=60,mem=434540M,gres/gpu=7,gres/gpu:h100=7"
+    },
+    {
+      "NodeName": "g2",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "52",
+      "AllocMem": "761472",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=52,mem=761472M,gres/gpu=8,gres/gpu:h100=8"
+    },
+    {
+      "NodeName": "g3",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "32",
+      "AllocMem": "518144",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=32,mem=506G,gres/gpu=7,gres/gpu:h100=7"
+    },
+    {
+      "NodeName": "g4",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "68",
+      "AllocMem": "593536",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=68,mem=593536M,gres/gpu=6,gres/gpu:h100=6"
+    },
+    {
+      "NodeName": "g5",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "72",
+      "AllocMem": "506752",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=72,mem=506752M,gres/gpu=8,gres/gpu:h100=8"
+    },
+    {
+      "NodeName": "g6",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "52",
+      "AllocMem": "537984",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=52,mem=537984M,gres/gpu=6,gres/gpu:h100=6"
+    },
+    {
+      "NodeName": "g7",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "108",
+      "AllocMem": "1351680",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=108,mem=1320G,gres/gpu=8,gres/gpu:h100=8"
+    },
+    {
+      "NodeName": "g8",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "84",
+      "AllocMem": "1274880",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=84,mem=1245G,gres/gpu=8,gres/gpu:h100=8"
+    },
+    {
+      "NodeName": "g9",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "44",
+      "AllocMem": "381536",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=44,mem=381536M,gres/gpu=6,gres/gpu:h100=6"
+    },
+    {
+      "NodeName": "g10",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "77",
+      "AllocMem": "556672",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=77,mem=556672M,gres/gpu=8,gres/gpu:h100=8"
+    },
+    {
+      "NodeName": "g11",
+      "State": "DOWN+DRAIN",
+      "CPUAlloc": "0",
+      "AllocMem": "0",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": ""
+    },
+    {
+      "NodeName": "g12",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "48",
+      "AllocMem": "695552",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=48,mem=695552M,gres/gpu=8,gres/gpu:h100=8"
+    },
+    {
+      "NodeName": "g13",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "76",
+      "AllocMem": "736896",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=76,mem=736896M,gres/gpu=8,gres/gpu:h100=8"
+    },
+    {
+      "NodeName": "g14",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "32",
+      "AllocMem": "393216",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=32,mem=384G,gres/gpu=8,gres/gpu:h100=8"
+    },
+    {
+      "NodeName": "g15",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "52",
+      "AllocMem": "732416",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=52,mem=732416M,gres/gpu=8,gres/gpu:h100=8"
+    },
+    {
+      "NodeName": "g16",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "52",
+      "AllocMem": "376064",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=52,mem=376064M,gres/gpu=8,gres/gpu:h100=8"
+    },
+    {
+      "NodeName": "g17",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "25",
+      "AllocMem": "148688",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=25,mem=148688M,gres/gpu=8,gres/gpu:h100=8"
+    },
+    {
+      "NodeName": "g18",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "20",
+      "AllocMem": "212992",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=20,mem=208G,gres/gpu=7,gres/gpu:h100=7"
+    },
+    {
+      "NodeName": "g19",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "37",
+      "AllocMem": "376832",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=37,mem=368G,gres/gpu=7,gres/gpu:h100=7"
+    },
+    {
+      "NodeName": "g20",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "36",
+      "AllocMem": "311296",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=36,mem=304G,gres/gpu=8,gres/gpu:h100=8"
+    },
+    {
+      "NodeName": "g21",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "76",
+      "AllocMem": "367872",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=76,mem=367872M,gres/gpu=8,gres/gpu:h100=8"
+    },
+    {
+      "NodeName": "g22",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "64",
+      "AllocMem": "921216",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=64,mem=921216M,gres/gpu=8,gres/gpu:h100=8"
+    },
+    {
+      "NodeName": "g23",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "72",
+      "AllocMem": "196608",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=72,mem=192G,gres/gpu=6,gres/gpu:h100=6"
+    },
+    {
+      "NodeName": "g24",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "52",
+      "AllocMem": "466944",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=52,mem=456G,gres/gpu=8,gres/gpu:h100=8"
+    },
+    {
+      "NodeName": "g25",
+      "State": "MIXED",
+      "CPUAlloc": "56",
+      "AllocMem": "393216",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=56,mem=384G,gres/gpu=8,gres/gpu:h100=8"
+    },
+    {
+      "NodeName": "g26",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "76",
+      "AllocMem": "342912",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=76,mem=342912M,gres/gpu=8,gres/gpu:h100=8"
+    },
+    {
+      "NodeName": "g27",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "96",
+      "AllocMem": "1286144",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=96,mem=1256G,gres/gpu=8,gres/gpu:h100=8"
+    },
+    {
+      "NodeName": "g28",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "37",
+      "AllocMem": "806912",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=37,mem=788G,gres/gpu=8,gres/gpu:h100=8"
+    },
+    {
+      "NodeName": "g29",
+      "State": "MIXED+PLANNED",
+      "CPUAlloc": "45",
+      "AllocMem": "516096",
+      "CfgTRES": "cpu=112,mem=2000G,billing=97600,gres/gpu=8,gres/gpu:h100=8",
+      "AllocTRES": "cpu=45,mem=504G,gres/gpu=8,gres/gpu:h100=8"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "models": [
+    "HydrostaticFreeSurfaceModel",
+    "NonhydrostaticModel"
+  ],
+  "execution_modes": [
+    "baseline",
+    "dagger"
+  ],
+  "series": {
+    "gpu_weak_scaling_weno1": {
+      "kind": "weak_scaling",
+      "scaling_type": "weak",
+      "tracer_advection_order": 1,
+      "cases": [
+        {
+          "grid": "mpi_validation",
+          "gpus": 2,
+          "partition": [
+            2,
+            1,
+            1
+          ],
+          "global_resolution": [
+            96,
+            48,
+            16
+          ]
+        }
+      ]
+    },
+    "gpu_weak_scaling_weno9": {
+      "kind": "weak_scaling",
+      "scaling_type": "weak",
+      "tracer_advection_order": 9,
+      "cases": [
+        {
+          "grid": "mpi_validation",
+          "gpus": 2,
+          "partition": [
+            2,
+            1,
+            1
+          ],
+          "global_resolution": [
+            96,
+            48,
+            16
+          ]
+        }
+      ]
+    }
+  }
+}

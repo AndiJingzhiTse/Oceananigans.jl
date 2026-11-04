@@ -1,0 +1,143 @@
+{
+  "model": "HydrostaticFreeSurfaceModel",
+  "execution": "baseline",
+  "tracer_orders": [
+    1,
+    9
+  ],
+  "momentum": "WENOVectorInvariantDefault",
+  "cases": [
+    {
+      "gpus": 1,
+      "partition": [
+        1,
+        1,
+        1
+      ],
+      "global_resolution": [
+        1440,
+        720,
+        200
+      ],
+      "local_resolution": [
+        1440,
+        720,
+        200
+      ],
+      "cells_per_gpu": 207360000,
+      "dt": 60.0,
+      "requested_minutes": 30,
+      "requested_nodes": 1
+    },
+    {
+      "gpus": 2,
+      "partition": [
+        2,
+        1,
+        1
+      ],
+      "global_resolution": [
+        2880,
+        720,
+        200
+      ],
+      "local_resolution": [
+        1440,
+        720,
+        200
+      ],
+      "cells_per_gpu": 207360000,
+      "dt": 30.0,
+      "requested_minutes": 30,
+      "requested_nodes": 1
+    },
+    {
+      "gpus": 4,
+      "partition": [
+        2,
+        2,
+        1
+      ],
+      "global_resolution": [
+        2880,
+        1440,
+        200
+      ],
+      "local_resolution": [
+        1440,
+        720,
+        200
+      ],
+      "cells_per_gpu": 207360000,
+      "dt": 30.0,
+      "requested_minutes": 30,
+      "requested_nodes": 1
+    },
+    {
+      "gpus": 8,
+      "partition": [
+        4,
+        2,
+        1
+      ],
+      "global_resolution": [
+        5760,
+        1440,
+        200
+      ],
+      "local_resolution": [
+        1440,
+        720,
+        200
+      ],
+      "cells_per_gpu": 207360000,
+      "dt": 15.0,
+      "requested_minutes": 30,
+      "requested_nodes": 1
+    },
+    {
+      "gpus": 16,
+      "partition": [
+        4,
+        4,
+        1
+      ],
+      "global_resolution": [
+        5760,
+        2880,
+        200
+      ],
+      "local_resolution": [
+        1440,
+        720,
+        200
+      ],
+      "cells_per_gpu": 207360000,
+      "dt": 15.0,
+      "requested_minutes": 30,
+      "requested_nodes": 2
+    },
+    {
+      "gpus": 32,
+      "partition": [
+        8,
+        4,
+        1
+      ],
+      "global_resolution": [
+        11520,
+        2880,
+        200
+      ],
+      "local_resolution": [
+        1440,
+        720,
+        200
+      ],
+      "cells_per_gpu": 207360000,
+      "dt": 7.5,
+      "requested_minutes": 30,
+      "requested_nodes": 4
+    }
+  ]
+}
