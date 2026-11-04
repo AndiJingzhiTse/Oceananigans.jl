@@ -40,6 +40,13 @@ def validate(case_dir, config, verify_traces=True, ensemble_member=False):
     for entry in entries:
         if config.get('execution_adapter') and entry.get('metadata', {}).get('execution_adapter') != config['execution_adapter']:
             raise ValueError('Execution adapter provenance does not match the planned configuration')
+        if 'tracer_advection_order' in config:
+            order = config['tracer_advection_order']
+            actual = entry.get('metadata', {}).get('tracer_advection', {})
+            scheme_type = 'UpwindBiased' if order == 1 else 'WENO'
+            if any(not actual.get(name, '').startswith(scheme_type) or
+                   f'(order={order})' not in actual.get(name, '') for name in ('T', 'S')):
+                raise ValueError('Actual tracer advection differs from the requested WENO order')
         # Oceananigans rank ordering is z fastest, then y, then x.
         rank = entry['rank']
         py = config['partition'][1]
@@ -324,9 +331,10 @@ def write_report(folder, cases, plotting=True, reference_suites=(), replacement_
                          'Cell spacing 1000 × 1000 × 10 m; x extent grows with GPU count. '
                          'Nonhydrostatic: RungeKutta3, rigid lid, default distributed FFT pressure solver. '
                          'Hydrostatic: SplitRungeKutta3, split-explicit free surface.' if rectilinear else None)
+    tracer_schemes = ', '.join(sorted({c['configuration']['tracer_advection'] for c in cases if 'configuration' in c}))
     lines = ['# Benchmark suite', '',
              setup_description or ('NonhydrostaticModel; rigid lid; LatitudeLongitudeGrid without bathymetry; Float64, WENO7 momentum/tracers, ScalarDiffusivity (ν=1e-3, κ=1e-5 m²/s), T/S, RungeKutta3. Pressure: ConjugateGradientPoissonSolver; traditional spherical Coriolis and TEOS10 buoyancy.' if nonhydrostatic else
-              'HydrostaticFreeSurfaceModel; LatitudeLongitudeGrid without bathymetry; Float64, WENOVectorInvariantDefault, WENO7, CATKE, T/S, SplitRungeKutta3.'),
+              f'HydrostaticFreeSurfaceModel; LatitudeLongitudeGrid without bathymetry; Float64, WENOVectorInvariantDefault, {tracer_schemes} tracers, CATKE, T/S, SplitRungeKutta3.'),
              'Δt=10 s at every GPU count.' if rectilinear else 'Δt=60 s on the standard grids; larger horizontal grids reduce Δt in proportion to grid spacing (see each configuration).',
              ('No free-surface substeps or extended free-surface halos.' if nonhydrostatic else '30 requested free-surface substeps.'),
              f'Actual timing protocols: {timing_protocol}.',

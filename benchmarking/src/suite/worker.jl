@@ -272,6 +272,11 @@ arch = Distributed(is_gpu ? GPU() : CPU();
 Nx, Ny, Nz = Int.(config["global_resolution"])
 model_type = get(config, "model_type", "HydrostaticFreeSurfaceModel")
 is_hydrostatic = model_type == "HydrostaticFreeSurfaceModel"
+tracer_scheme_name = get(config, "tracer_advection", "WENO7")
+tracer_scheme_name in ("WENO1", "WENO3", "WENO5", "WENO7", "WENO9", "WENO11") ||
+    error("Unsupported tracer advection: $tracer_scheme_name")
+tracer_order = parse(Int, replace(tracer_scheme_name, "WENO" => ""))
+tracer_advection = WENO(Float64; order=tracer_order)
 preconditioner_validation = nothing
 if rank == 0
     println("MODEL_BUILD_START mode=$execution_mode resolution=$(config["global_resolution"]) partition=$(config["partition"])")
@@ -286,7 +291,7 @@ elseif is_hydrostatic
         is_gpu && CUDA.seed!(initial_seed + rank)
     end
     earth_ocean(arch; Nx, Ny, Nz, float_type=Float64, grid_type="lat_lon",
-                    momentum_advection=WENOVectorInvariant(Float64), tracer_advection=WENO(Float64; order=7),
+                    momentum_advection=WENOVectorInvariant(Float64), tracer_advection,
                     timestepper=:SplitRungeKutta3, tracers=(:T, :S),
                     extend_free_surface_halos=config["extend_free_surface_halos"])
 elseif model_type == "NonhydrostaticModel"
@@ -317,7 +322,7 @@ elseif model_type == "NonhydrostaticModel"
     end
     pressure_solver = checked_pressure_solver(native_solver, config, rank)
     nonhydrostatic = NonhydrostaticModel(grid;
-        momentum_advection=WENO(Float64; order=7), tracer_advection=WENO(Float64; order=7),
+        momentum_advection=WENO(Float64; order=7), tracer_advection,
         coriolis=HydrostaticSphericalCoriolis(Float64),
         buoyancy=SeawaterBuoyancy(equation_of_state=OceananigansBenchmarks.TEOS10EquationOfState()),
         closure, pressure_solver, tracers=(:T, :S), timestepper=:RungeKutta3)
@@ -430,6 +435,7 @@ metadata["execution_adapter"] = get(config, "execution_adapter", nothing)
 metadata["adapter_metadata"] = BenchmarkAdapter.metadata()
 metadata["dagger_version"] = get(metadata["adapter_metadata"]["package_versions"], "Dagger", nothing)
 metadata["mpi_thread_support"] = string(MPI.Query_thread())
+metadata["tracer_advection"] = Dict(string(name) => summary(getproperty(model.advection, name)) for name in (:T, :S))
 if Sys.islinux()
     peak_rss = match(r"(?m)^VmHWM:\s*(\d+) kB", read("/proc/self/status", String))
     metadata["process_peak_rss_bytes"] = isnothing(peak_rss) ? nothing : parse(Int, peak_rss.captures[1]) * 1024

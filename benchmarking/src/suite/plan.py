@@ -52,9 +52,12 @@ def partition_for(ranks, grid, extended=False):
 
 
 def configuration(series, ranks, grid_name='super_fine', partition=None, global_resolution=None,
-                  model_type='HydrostaticFreeSurfaceModel', model_setup='earth_ocean'):
+                  model_type='HydrostaticFreeSurfaceModel', model_setup='earth_ocean',
+                  tracer_advection_order=7):
     if model_type not in MODEL_FOLDERS:
         raise ValueError('Unknown benchmark model: ' + model_type)
+    if type(tracer_advection_order) is not int or tracer_advection_order not in (1, 3, 5, 7, 9, 11):
+        raise ValueError('Unsupported tracer WENO order')
     grid = global_resolution if global_resolution is not None else GRIDS[grid_name]
     gpu = series.startswith('gpu_')
     partition = partition or partition_for(ranks, grid, extended=gpu)
@@ -69,7 +72,7 @@ def configuration(series, ranks, grid_name='super_fine', partition=None, global_
                 threads_per_rank=1, grid_name=grid_name, global_resolution=list(grid),
                 grid_type='LatitudeLongitudeGrid', partition=partition, x_sizes=xs, y_sizes=ys,
                 float_type='Float64', momentum_advection='WENOVectorInvariantDefault' if hydrostatic else 'WENO7',
-                tracer_advection='WENO7', closure='CATKE' if hydrostatic else 'ScalarDiffusivity', tracers=['T', 'S'],
+                tracer_advection=f'WENO{tracer_advection_order}', closure='CATKE' if hydrostatic else 'ScalarDiffusivity', tracers=['T', 'S'],
                 viscosity=None if hydrostatic else 1e-3, diffusivity=None if hydrostatic else 1e-5,
                 coriolis='HydrostaticSphericalCoriolis', buoyancy='SeawaterBuoyancy(TEOS10)',
                 timestepper='SplitRungeKutta3' if hydrostatic else 'RungeKutta3',
@@ -178,13 +181,17 @@ def build_plan(server, selected=None):
                     partition = [ranks, 1, 1]
                 case['configuration'] = configuration(series, 1 if series == 'gpu_ensemble' else ranks, grid_name, partition, weak_grid,
                                                       server.get('model_type', 'HydrostaticFreeSurfaceModel'),
-                                                      server.get('model_setup', 'earth_ocean'))
+                                                      server.get('model_setup', 'earth_ocean'),
+                                                      (definition or {}).get('tracer_advection_order', 7))
                 if series == 'gpu_ensemble':
                     case['configuration'].update(ensemble_size=4, total_gpus=4, ranks_per_simulation=1)
                 case['configuration']['execution_mode'] = server.get('execution_mode', 'baseline')
                 if definition:
+                    if 'tracer_advection_order' in definition:
+                        case['configuration']['tracer_advection_order'] = definition['tracer_advection_order']
                     case['configuration']['scaling_type'] = (
-                        ('weak' if definition.get('constant_cells_per_gpu') else 'increasing_load') if definition['kind'] == 'weak_scaling' else
+                        definition.get('scaling_type', 'weak' if definition.get('constant_cells_per_gpu') else 'increasing_load')
+                        if definition['kind'] == 'weak_scaling' else
                         'strong' if definition['kind'] in ('strong_scaling', 'profiled_scaling') else 'comparison')
                 if server.get('model_type') == 'NonhydrostaticModel' and server.get('model_setup', 'earth_ocean') == 'earth_ocean':
                     for key in ('pressure_preconditioner', 'pressure_max_iterations', 'pressure_diagnostics', 'pressure_preserve_residual', 'pressure_check_true_residual'):

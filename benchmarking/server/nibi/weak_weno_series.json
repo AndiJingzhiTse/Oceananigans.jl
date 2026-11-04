@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "models": [
+    "HydrostaticFreeSurfaceModel",
+    "NonhydrostaticModel"
+  ],
+  "execution_modes": [
+    "baseline",
+    "dagger"
+  ],
+  "series": {
+    "gpu_weak_scaling_weno1": {
+      "kind": "weak_scaling",
+      "scaling_type": "weak",
+      "tracer_advection_order": 1,
+      "cases": [
+        {
+          "grid": "super_fine",
+          "gpus": 1,
+          "partition": [
+            1,
+            1,
+            1
+          ],
+          "global_resolution": [
+            1440,
+            720,
+            200
+          ]
+        },
+        {
+          "grid": "super_fine_2x_cells",
+          "gpus": 2,
+          "partition": [
+            2,
+            1,
+            1
+          ],
+          "global_resolution": [
+            2880,
+            720,
+            200
+          ]
+        },
+        {
+          "grid": "super_fine_4x_cells",
+          "gpus": 4,
+          "partition": [
+            2,
+            2,
+            1
+          ],
+          "global_resolution": [
+            2880,
+            1440,
+            200
+          ]
+        },
+        {
+          "grid": "super_fine_8x_cells",
+          "gpus": 8,
+          "partition": [
+            4,
+            2,
+            1
+          ],
+          "global_resolution": [
+            5760,
+            1440,
+            200
+          ]
+        },
+        {
+          "grid": "super_fine_16x_cells",
+          "gpus": 16,
+          "partition": [
+            4,
+            4,
+            1
+          ],
+          "global_resolution": [
+            5760,
+            2880,
+            200
+          ]
+        },
+        {
+          "grid": "super_fine_32x_cells",
+          "gpus": 32,
+          "partition": [
+            8,
+            4,
+            1
+          ],
+          "global_resolution": [
+            11520,
+            2880,
+            200
+          ]
+        }
+      ]
+    },
+    "gpu_weak_scaling_weno9": {
+      "kind": "weak_scaling",
+      "scaling_type": "weak",
+      "tracer_advection_order": 9,
+      "cases": [
+        {
+          "grid": "super_fine",
+          "gpus": 1,
+          "partition": [
+            1,
+            1,
+            1
+          ],
+          "global_resolution": [
+            1440,
+            720,
+            200
+          ]
+        },
+        {
+          "grid": "super_fine_2x_cells",
+          "gpus": 2,
+          "partition": [
+            2,
+            1,
+            1
+          ],
+          "global_resolution": [
+            2880,
+            720,
+            200
+          ]
+        },
+        {
+          "grid": "super_fine_4x_cells",
+          "gpus": 4,
+          "partition": [
+            2,
+            2,
+            1
+          ],
+          "global_resolution": [
+            2880,
+            1440,
+            200
+          ]
+        },
+        {
+          "grid": "super_fine_8x_cells",
+          "gpus": 8,
+          "partition": [
+            4,
+            2,
+            1
+          ],
+          "global_resolution": [
+            5760,
+            1440,
+            200
+          ]
+        },
+        {
+          "grid": "super_fine_16x_cells",
+          "gpus": 16,
+          "partition": [
+            4,
+            4,
+            1
+          ],
+          "global_resolution": [
+            5760,
+            2880,
+            200
+          ]
+        },
+        {
+          "grid": "super_fine_32x_cells",
+          "gpus": 32,
+          "partition": [
+            8,
+            4,
+            1
+          ],
+          "global_resolution": [
+            11520,
+            2880,
+            200
+          ]
+        }
+      ]
+    }
+  }
+}

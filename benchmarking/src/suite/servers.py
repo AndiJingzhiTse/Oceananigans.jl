@@ -1,6 +1,7 @@
 """Read bounded, model-independent workloads from benchmarking/server/."""
 import json
 import math
+import re
 from pathlib import Path
 
 
@@ -20,15 +21,20 @@ def load_series(path):
     if data.get('execution_modes') != ['baseline', 'dagger']:
         raise ValueError('Server series must support baseline and dagger')
     definitions = data.get('series', {})
-    if not definitions or set(definitions) - set((*GPU_SERIES, *CUSTOM_GPU_SERIES)):
+    if not definitions or any(name not in (*GPU_SERIES, *CUSTOM_GPU_SERIES) and
+                              not re.fullmatch(r'gpu_weak_scaling_[a-z0-9_]+', name)
+                              for name in definitions):
         raise ValueError('Server series must be a nonempty subset of supported GPU series')
     kinds = dict(zip(GPU_SERIES, ('resolution', 'strong_scaling', 'strong_scaling',
                                 'profiled_scaling', 'profiled_scaling', 'partition', 'weak_scaling')))
     kinds.update({name: 'weak_scaling' for name in CUSTOM_GPU_SERIES})
     grids = {'default', 'fine', 'super_fine'}
     for name, spec in definitions.items():
-        if spec.get('kind') != kinds[name]:
+        if spec.get('kind') != kinds.get(name, 'weak_scaling'):
             raise ValueError(f'Invalid kind for {name}')
+        order = spec.get('tracer_advection_order', 7)
+        if type(order) is not int or order not in (1, 3, 5, 7, 9, 11):
+            raise ValueError('Tracer WENO order must be 1, 3, 5, 7, 9 or 11')
         if spec['kind'] == 'resolution':
             if (not spec.get('grids') or not set(spec['grids']) <= grids or
                     len(spec['grids']) != len(set(spec['grids'])) or spec.get('gpus') != [1]):
@@ -39,22 +45,28 @@ def load_series(path):
             validate_counts([case.get('gpus') for case in spec['cases']])
             for case in spec['cases']:
                 resolution = case.get('global_resolution')
-                if resolution is not None:
-                    if (not isinstance(resolution, list) or len(resolution) != 3 or
-                            any(type(n) is not int or n < 1 for n in resolution)):
-                        raise ValueError('Explicit resolution requires three positive integers')
-                    if case.get('grid') != 'x'.join(map(str, resolution)):
-                        raise ValueError('Explicit grid label must match its resolution')
-                elif case.get('grid') not in grids:
-                    raise ValueError('Unknown weak-scaling grid')
+                if resolution is not None and (not isinstance(resolution, list) or len(resolution) != 3 or
+                                               any(type(n) is not int or n < 1 for n in resolution)):
+                    raise ValueError('Global resolution must contain three positive integers')
+                label = case.get('grid')
+                if resolution is None:
+                    if label not in grids:
+                        raise ValueError('Unknown weak-scaling grid')
+                elif not isinstance(label, str) or not (
+                        label == 'x'.join(map(str, resolution)) or
+                        re.fullmatch(r'(default|fine|super_fine)(_[a-z0-9_]+)?', label)):
+                    raise ValueError('Explicit grid label must match its resolution or name a known grid')
                 validate_counts([case.get('gpus')])
                 validate_partition(case.get('partition'), case['gpus'])
-            if spec.get('constant_cells_per_gpu', False):
-                if any('global_resolution' not in c for c in spec['cases']):
+            scaling_type = spec.get('scaling_type', 'weak' if spec.get('constant_cells_per_gpu') else 'increasing_load')
+            if scaling_type not in ('weak', 'increasing_load'):
+                raise ValueError('Weak series scaling_type must be weak or increasing_load')
+            if scaling_type == 'weak':
+                if any('global_resolution' not in case for case in spec['cases']):
                     raise ValueError('Constant-work weak scaling requires explicit resolutions')
-                loads = [math.prod(c['global_resolution']) / c['gpus'] for c in spec['cases']]
-                if len(set(loads)) != 1:
-                    raise ValueError('Constant-work weak scaling must preserve cells per GPU')
+                workloads = {math.prod(case['global_resolution']) / case['gpus'] for case in spec['cases']}
+                if len(workloads) != 1:
+                    raise ValueError('Constant-work weak scaling must keep cells per GPU fixed')
         else:
             if spec.get('grid') not in grids:
                 raise ValueError(f'Unknown grid for {name}')

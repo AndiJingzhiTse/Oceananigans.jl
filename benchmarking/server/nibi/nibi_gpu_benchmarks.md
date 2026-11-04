@@ -7,6 +7,11 @@ with selectable baseline/Dagger combinations. The shared workflow uses the
 configured local or Slurm backend and a replaceable Dagger execution adapter.
 This folder contains inputs and documentation; measurements belong in results/.
 
+The separate [WENO tracer weak-scaling study](nibi_weno_tracer_weak_scaling.md)
+uses explicit user-requested 1/2/4/8/16/32-GPU cases, fixed cells per GPU, and
+WENO1/WENO9 tracers. Its optional configuration leaves the standard plan below
+unchanged.
+
 | Series | Cases |
 |---|---|
 | `gpu_resolution` | One GPU: 360 × 180 × 50; 720 × 360 × 100; 1440 × 720 × 200 |
