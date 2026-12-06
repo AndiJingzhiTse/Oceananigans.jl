@@ -129,7 +129,7 @@ end
 
 function (transform::DiscreteTransform{P, <:Forward})(A, buffer) where P
     maybe_permute_indices!(A, buffer, architecture(transform), transform.grid, transform.dims, transform.topology)
-    apply_transform!(A, buffer, transform.plan, transform.transpose_dims)
+    apply_transform!(A, buffer, transform.plan, transform.transpose_dims, architecture(transform))
     maybe_twiddle_forward!(A, transform.twiddle_factors)
     maybe_normalize!(A, transform.normalization)
     return nothing
@@ -137,7 +137,7 @@ end
 
 function (transform::DiscreteTransform{P, <:Backward})(A, buffer) where P
     maybe_twiddle_backward!(A, transform.twiddle_factors)
-    apply_transform!(A, buffer, transform.plan, transform.transpose_dims)
+    apply_transform!(A, buffer, transform.plan, transform.transpose_dims, architecture(transform))
     maybe_unpermute_indices!(A, buffer, architecture(transform), transform.grid, transform.dims, transform.topology)
     maybe_normalize!(A, transform.normalization)
     return nothing
@@ -160,24 +160,24 @@ function maybe_unpermute_indices!(A, B, arch::FFTBasedDCTArchitecture, grid, dim
     return nothing
 end
 
-function apply_transform!(A, B, plan, ::Nothing)
+function apply_transform!(A, B, plan, ::Nothing, arch)
     plan * A
     return nothing
 end
 
-function apply_transform!(A, B, plan, transpose_dims)
+function apply_transform!(A, B, plan, transpose_dims, arch)
     old_size = size(A)
     transposed_size = Tuple(old_size[d] for d in transpose_dims)
 
     if old_size == transposed_size
-        permutedims!(B, A, transpose_dims)
+        permute_dimensions!(B, A, transpose_dims, arch)
         plan * B
-        permutedims!(A, B, transpose_dims)
+        permute_dimensions!(A, B, transpose_dims, arch)
     else
         B_reshaped = reshape(B, transposed_size...)
-        permutedims!(B_reshaped, A, transpose_dims)
+        permute_dimensions!(B_reshaped, A, transpose_dims, arch)
         plan * B_reshaped
-        permutedims!(A, B_reshaped, transpose_dims)
+        permute_dimensions!(A, B_reshaped, transpose_dims, arch)
     end
 
     return nothing
