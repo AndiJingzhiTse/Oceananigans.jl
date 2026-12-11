@@ -47,10 +47,12 @@ Reactant = "3c362404-f566-11ee-1572-e11a4b42c853"
 NCCL = "3fe64909-d7a1-4096-9b7d-7a0f12cf0f6b"
 Zarr = "0a941bbe-ad1d-11e8-39d9-ab76183a1d99"
 oneAPI = "8f75cd03-7ff8-4ecb-9b8f-daf728133b1b"
+cuTENSOR = "011b41b2-24ef-40a8-b3eb-fa098493e9e1"
 
 [extensions]
 OceananigansAMDGPUExt = ["AMDGPU", "AbstractFFTs"]
 OceananigansCUDAExt = ["CUDA", "GPUArraysCore"]
+OceananigansCUTENSORExt = ["CUDA", "cuTENSOR"]
 OceananigansConservativeRegriddingExt = "ConservativeRegridding"
 OceananigansEnzymeExt = "Enzyme"
 OceananigansMakieExt = "Makie"
@@ -104,3 +106,4 @@ StructArrays = "0.4, 0.5, 0.6, 0.7"
 Zarr = "0.10, 0.11"
 julia = "1.10"
 oneAPI = "2.4.0"
+cuTENSOR = "6"

@@ -30,13 +30,13 @@ function plan_distributed_transforms(global_grid, storage::TransposableField, pl
 
     forward_operations = (
         z! = DiscreteTransform(forward_plan_z, Forward(), grids[1], [3]),
-        y! = DiscreteTransform(forward_plan_y, Forward(), grids[2], [2]),
+        y! = DiscreteTransform(forward_plan_y, Forward(), grids[2], [2], parent(storage.yfield)),
         x! = DiscreteTransform(forward_plan_x, Forward(), grids[3], [1]),
     )
 
     backward_operations = (
         x! = DiscreteTransform(backward_plan_x, Backward(), grids[3], [1]),
-        y! = DiscreteTransform(backward_plan_y, Backward(), grids[2], [2]),
+        y! = DiscreteTransform(backward_plan_y, Backward(), grids[2], [2], parent(storage.yfield)),
         z! = DiscreteTransform(backward_plan_z, Backward(), grids[1], [3]),
     )
 

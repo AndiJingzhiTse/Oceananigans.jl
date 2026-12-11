@@ -91,7 +91,7 @@ end
 
 NoTransform() = DiscreteTransform([nothing for _ in fieldnames(DiscreteTransform)]...)
 
-function DiscreteTransform(plan, direction, grid, dims)
+function DiscreteTransform(plan, direction, grid, dims, storage=nothing)
     arch = child_architecture(grid) # In case we are doing it on a DistributedGrid
 
     isnothing(plan) && return NoTransform()
@@ -103,7 +103,8 @@ function DiscreteTransform(plan, direction, grid, dims)
     # Always transpose for dim-2 GPU transforms: reshape to (Ny, Nx, Nz) so the
     # FFT operates along contiguous dim 1. cuFFT decomposes strided dim-2 FFTs
     # into many small kernels (one per z-level); permutedims + dim-1 is 3.4× faster.
-    transpose = arch isa FFTBasedDCTArchitecture && dims == [2] ? (2, 1, 3) : nothing
+    # `storage`, the array the transform permutes, lets an extension plan the transpose once here.
+    transpose = arch isa FFTBasedDCTArchitecture && dims == [2] ? plan_transpose(arch, storage, (2, 1, 3)) : nothing
 
     topos = [topology(grid)[d]() for d in dims]
     topos = length(topos) == 1 ? topos[1] : topos
@@ -165,19 +166,20 @@ function apply_transform!(A, B, plan, ::Nothing, arch)
     return nothing
 end
 
-function apply_transform!(A, B, plan, transpose_dims, arch)
+function apply_transform!(A, B, plan, transpose, arch)
+    transpose_dims = transpose_permutation(transpose)
     old_size = size(A)
     transposed_size = Tuple(old_size[d] for d in transpose_dims)
 
     if old_size == transposed_size
-        permute_dimensions!(B, A, transpose_dims, arch)
+        permute_dimensions!(B, A, transpose, arch)
         plan * B
-        permute_dimensions!(A, B, transpose_dims, arch)
+        unpermute_dimensions!(A, B, transpose, arch)
     else
         B_reshaped = reshape(B, transposed_size...)
-        permute_dimensions!(B_reshaped, A, transpose_dims, arch)
+        permute_dimensions!(B_reshaped, A, transpose, arch)
         plan * B_reshaped
-        permute_dimensions!(A, B_reshaped, transpose_dims, arch)
+        unpermute_dimensions!(A, B_reshaped, transpose, arch)
     end
 
     return nothing

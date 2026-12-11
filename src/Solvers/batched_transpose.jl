@@ -98,3 +98,38 @@ function permute_dimensions!(B, A, permutation, arch::GPU)
     end
     return nothing
 end
+
+"""
+$(TYPEDSIGNATURES)
+
+Undo [`permute_dimensions!`](@ref): set `A` so that `permute_dimensions!(B, A, permutation, arch)`
+would give `B`.
+"""
+unpermute_dimensions!(A, B, permutation, arch) = permute_dimensions!(A, B, invperm(permutation), arch)
+
+#####
+##### Planned transposes
+#####
+##### `DiscreteTransform` stores what `plan_transpose` returns and passes it to `permute_dimensions!`
+##### and `unpermute_dimensions!` every time it transposes. By default that is the permutation
+##### itself. Extensions can return a planned permutation instead, built once when the solver is
+##### planned: OceananigansCUTENSORExt returns cuTENSOR plans on CUDA GPUs when cuTENSOR is loaded.
+#####
+
+"""
+$(TYPEDSIGNATURES)
+
+Return the transpose that a transform of `storage` passes to [`permute_dimensions!`](@ref) and
+[`unpermute_dimensions!`](@ref): by default `permutation` itself. Architecture extensions may return
+a planned permutation instead; [`transpose_permutation`](@ref) recovers the permutation from it.
+`storage` is the array that the transform permutes, or `nothing` if it is not known.
+"""
+plan_transpose(arch, storage, permutation) = permutation
+
+"""
+$(TYPEDSIGNATURES)
+
+Return the permutation of the dimensions that `transpose`, as returned by [`plan_transpose`](@ref),
+performs.
+"""
+transpose_permutation(permutation::Tuple) = permutation
